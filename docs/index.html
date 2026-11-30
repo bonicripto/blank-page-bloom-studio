@@ -381,7 +381,7 @@
       }
       @media (max-width: 760px) { .beto-stage { bottom: 10.2rem; height: 13.8rem; } }
       .beto-walker {
-        position: absolute; bottom: 0; left: 4%;
+        position: absolute; bottom: 0; left: auto; right: 1.5%;
         display: flex; flex-direction: row; align-items: flex-end; gap: 0.45rem;
         pointer-events: auto; will-change: transform;
       }
@@ -1227,7 +1227,7 @@
         var input = document.getElementById("betoInput");
         if (!walker || !stage || !chat) return;
         // marcador da versão do mascote presente neste build (conferência no DOM servido)
-        walker.setAttribute("data-beto-build", "pendulo-v32");
+        walker.setAttribute("data-beto-build", "pendulo-v33");
 
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var muted = false;
@@ -1423,7 +1423,7 @@
         for (var fi = 0; fi < FRAME_COUNT; fi++) FRAME_POS.push((fi / (FRAME_COUNT - 1) * 100).toFixed(3) + "% 0");
         var spriteWalk = document.getElementById("betoSprite");
         var stepPhase = 0;      // fase do ciclo de passos (em quadros, com fração)
-        var x = 24, dir = 1, pauseUntil = 0;
+        var x = 0, dir = -1, pauseUntil = 0;   // ele ENTRA DA DIREITA, já andando pra esquerda
         var y = 0;            // altura do Beto acima do chão do palco (px)
         var mode = "walk";    // walk | face | parked | drag | fall | land
         var vx = 0, vy = 0, tilt = 0;
@@ -1573,14 +1573,20 @@
           startFace({ kind: "toFront", fromDir: dir, toDir: dir, after: "hold" }, now);
         }
         /* ----- Aceno nas pontas do percurso -----
-           A caminhada NÃO é mais um vaivém infinito: ele sai da esquerda,
-           caminha até a extremidade direita, PARA, gira pra frente e ACENA
-           (poses dele com o braço levantado, uma de cada lado, alternando
-           com cortes secos + balancinho do corpo); depois volta caminhando
-           pra esquerda e para ANTES do texto do hero (nunca atrás dele),
-           gira pra frente, acena de novo e FICA PARADO ali, de frente —
-           o percurso termina nessa parada, sem vaivém infinito. */
+           ROTA NOVA (pedido do Boni, com print): acabou a entrada da
+           esquerda pra direita passando por trás das letras do hero.
+           Agora ele ENTRA DA DIREITA pra esquerda e caminha SÓ dentro
+           da área marcada no print — a metade direita do hero, do
+           tronco da palmeira até a borda direita, na faixa baixa onde
+           ele anda. A caminhada NÃO é um vaivém infinito: ele entra
+           pela direita, caminha até o tronco, PARA, gira pra frente e
+           ACENA (poses dele com o braço levantado, uma de cada lado,
+           alternando com cortes secos + balancinho do corpo); volta
+           caminhando pra direita, acena na outra ponta; e fecha o
+           percurso caminhando até o tronco de novo, acena e FICA
+           PARADO ali, de frente — sem nunca sair da área marcada. */
         var WAVE_MS = 2600;     // tempo de cada parada acenando
+        var routeLeg = 0;       // 0: entrada direita->tronco · 1: tronco->direita · 2: direita->tronco (final)
         var waveA = document.getElementById("betoWaveA");
         var waveB = document.getElementById("betoWaveB");
         function setWaveFrame(i) {
@@ -1592,23 +1598,28 @@
           if (waveA) waveA.style.display = "";
           if (waveB) waveB.style.display = "";
         }
-        function leftStopX() {
-          // parada FINAL da volta: medida pelo fim do texto VISÍVEL do
-          // hero (o parágrafo de abertura, que é onde as letras acabam —
-          // a caixa do bloco é mais larga que o texto) — ele para logo
-          // DEPOIS do texto, praticamente no meio da tela, na altura do
-          // tronco da palmeira da foto, sem nunca caminhar pra trás das
-          // letras. Em tela estreita, onde o texto ocupa a largura toda,
-          // a parada cai no meio do palco.
+        function zoneMinX() {
+          // BORDA ESQUERDA da área de caminhada (o retângulo vermelho do
+          // print): a metade direita do hero, a partir do tronco da
+          // palmeira da foto (~49% da largura no desktop). Ele NUNCA
+          // caminha pra esquerda daqui — nada de passar por trás das
+          // letras do hero. No desktop, a borda também nunca fica antes
+          // do fim do texto visível do hero. A borda direita da área é
+          // o maxX() de sempre (a extremidade direita do palco).
           var mx = maxX();
-          var lead = document.querySelector(".hero p.lead") || document.querySelector(".hero-in");
-          if (lead) {
-            var sr = stage.getBoundingClientRect();
-            var lr = lead.getBoundingClientRect();
-            var stop = lr.right - sr.left + 26;
-            if (stop > mx * 0.2 && stop < mx) return Math.min(stop, mx * 0.72);
+          var frac = stage.clientWidth < 760 ? 0.28 : 0.49;
+          var z = Math.round(stage.clientWidth * frac);
+          if (stage.clientWidth >= 760) {
+            var lead = document.querySelector(".hero p.lead") || document.querySelector(".hero-in");
+            if (lead) {
+              var sr = stage.getBoundingClientRect();
+              var lr = lead.getBoundingClientRect();
+              var afterText = lr.right - sr.left + 26;
+              if (afterText > z) z = afterText;
+            }
           }
-          return mx * 0.5;
+          if (z > mx - 60) z = mx - 60;
+          return Math.max(12, z);
         }
         function startWaveStop(nextDir, now) {
           if (reduceMotion || walker.classList.contains("no-sprite")) { dir = nextDir; pauseUntil = now + 400; return; }
@@ -1987,12 +1998,20 @@
               var dist = SPEED * dt / 1000;
               x += dist * dir;
               stepPhase += dist / cyclePx * FRAME_COUNT;
-              // pontas do percurso: em vez de virar e voltar andando, ele
-              // PARA, gira pra frente e acena — na direita, na extremidade,
-              // e volta caminhando; na volta, para antes do texto do hero
-              // (nunca atrás dele), acena de novo e FICA PARADO ali
-              if (dir > 0 && x >= maxX()) { x = maxX(); startWaveStop(-1, now); }
-              else if (dir < 0 && x <= leftStopX()) { x = leftStopX(); startFinalStop(now); }
+              // pontas do percurso, SÓ dentro da área marcada (do tronco
+              // da palmeira à borda direita): ele PARA, gira pra frente e
+              // acena em cada ponta — entra da direita, acena no tronco,
+              // acena na direita, e no fim acena no tronco de novo e FICA
+              // PARADO ali, sem sair da área nem virar vaivém infinito
+              if (dir < 0 && x <= zoneMinX()) {
+                x = zoneMinX();
+                if (routeLeg === 0) { routeLeg = 1; startWaveStop(1, now); }
+                else startFinalStop(now);
+              } else if (dir > 0 && x >= maxX()) {
+                x = maxX();
+                if (routeLeg === 1) { routeLeg = 2; startWaveStop(-1, now); }
+                else startFinalStop(now);
+              }
               applyPos();
               if (mode === "walk" && now >= pauseUntil) applyWalkMotion();
             }
@@ -2000,6 +2019,7 @@
           window.requestAnimationFrame(frame);
         }
         if (!reduceMotion) {
+          x = maxX();   // ponto de partida: extremidade DIREITA da área — ele entra da direita pra esquerda
           applyPos();
           window.requestAnimationFrame(frame);
         } else {
