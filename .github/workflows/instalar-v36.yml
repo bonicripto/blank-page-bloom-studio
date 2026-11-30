@@ -1,0 +1,23 @@
+name: Instalar v36 como index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Instalar docs/index.html a partir da v36
+        run: |
+          set -e
+          git show 219d12a:docs/index-v36.html > docs/index.html
+          test -s docs/index.html
+          grep -q "fps30-v36" docs/index.html
+          git config user.name "bonicripto"
+          git config user.email "bonicripto@users.noreply.github.com"
+          git add docs/index.html
+          git commit -m "Toptree: bonequinho 30 FPS com aceno (fps30-v36)"
+          git push
