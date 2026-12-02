@@ -898,27 +898,89 @@
               <a class="btn btn-ghost" href="#especies">Ver as espécies</a>
             </div>
           </div>
-          <div class="hero-carousel">
-  <div class="carousel-head">
-    <span class="kicker">Espécies em destaque</span>
-    <h2>Escolha a sua árvore adulta</h2>
-  </div>
-  <div class="hero-track" id="heroTrack"><!-- cards gerados por JS (HERO_SPECIES) --></div>
-  <div class="carousel-controls">
-    <button class="carousel-btn" id="heroPrev" type="button" aria-label="Espécie anterior">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
-    </button>
-    <div class="carousel-dots" id="heroDots" aria-label="Ir para a espécie"></div>
-    <button class="carousel-btn" id="heroNext" type="button" aria-label="Próxima espécie">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
-    </button>
-  </div>
-</div>
 <div class="hero-facts" aria-label="Destaques">
             <div><strong>100 anos</strong><span>é a idade de uma oliveira centenária</span></div>
             <div><strong>até 20 m</strong><span>de altura numa canariense adulta</span></div>
             <div><strong>Brasil inteiro</strong><span>entrega, plantio e jardim montado</span></div>
             <div><strong>Em contrato</strong><span>garantia formalizada da sua árvore</span></div>
+          </div>
+        </div>
+        <!-- CARD ESPÉCIES — carrossel no hero -->
+        <div class="hero-species" id="heroSpecies" role="region" aria-label="Espécies do catálogo TopTree">
+          <div class="hero-species-head">
+            <span class="kicker">Espécies em destaque</span>
+            <span class="hero-species-count"><b id="heroSpeciesNum">1</b> / 12</span>
+          </div>
+          <div class="hero-species-viewport" id="heroSpeciesViewport">
+            <div class="hero-species-track" id="heroSpeciesTrack">
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/canariense.webp" alt="Phoenix Canariense adulta" /><span class="hero-species-tag">Estoque limitado</span></div>
+                <h3>Phoenix Canariense</h3>
+                <p class="hero-species-sci">Phoenix canariensis · Palmeira</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/canariense-7m.webp" alt="Canariense adulta de 7 metros" loading="lazy" /><span class="hero-species-tag">Espécie rara</span></div>
+                <h3>Canariense (7 metros)</h3>
+                <p class="hero-species-sci">Phoenix canariensis · Palmeira</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/canariense.webp" alt="Canariense adulta de 5 metros" loading="lazy" /><span class="hero-species-tag">Exemplar único</span></div>
+                <h3>Canariense 5M</h3>
+                <p class="hero-species-sci">Phoenix canariensis · Palmeira</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/oliveira-300.webp" alt="Oliveira adulta de 300 anos" loading="lazy" /><span class="hero-species-tag">Exemplar único</span></div>
+                <h3>Oliveira 300 Anos</h3>
+                <p class="hero-species-sci">Olea europaea · Árvore</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/oliveira-centenaria.webp" alt="Oliveira centenária" loading="lazy" /><span class="hero-species-tag">Centenário</span></div>
+                <h3>Oliveiras Centenárias</h3>
+                <p class="hero-species-sci">Olea europaea · Árvore</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/oliveira-100.webp" alt="Oliveira adulta de 100 anos" loading="lazy" /><span class="hero-species-tag">Estoque limitado</span></div>
+                <h3>Oliveira 100 Anos</h3>
+                <p class="hero-species-sci">Olea europaea · Árvore</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/barriguda.webp" alt="Barriguda adulta" loading="lazy" /></div>
+                <h3>Barrigudas</h3>
+                <p class="hero-species-sci">Ceiba speciosa · Árvore</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/tamareira-medjool.webp" alt="Tamareira Medjool adulta" loading="lazy" /><span class="hero-species-tag">Espécie rara</span></div>
+                <h3>Tamareira Medjool</h3>
+                <p class="hero-species-sci">Phoenix dactylifera · Palmeira</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/tamareira.webp" alt="Tamareira adulta" loading="lazy" /></div>
+                <h3>Tamareiras</h3>
+                <p class="hero-species-sci">Phoenix dactylifera · Palmeira</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/cavalinesia.webp" alt="Cavalinesia adulta" loading="lazy" /><span class="hero-species-tag">Exemplar único</span></div>
+                <h3>Cavalinesia</h3>
+                <p class="hero-species-sci">Cavanillesia arborea · Árvore</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/baoba.webp" alt="Baobá adulto" loading="lazy" /><span class="hero-species-tag">Espécie rara</span></div>
+                <h3>Baobá</h3>
+                <p class="hero-species-sci">Adansonia digitata · Árvore</p>
+              </article>
+              <article class="hero-species-slide">
+                <div class="hero-species-media"><img src="assets/vh/jabuticabeiras.webp" alt="Jabuticabeira adulta" loading="lazy" /><span class="hero-species-tag">Estoque limitado</span></div>
+                <h3>Jabuticabeiras</h3>
+                <p class="hero-species-sci">Plinia cauliflora · Árvore</p>
+              </article>
+            </div>
+            <button class="hero-species-arrow prev" id="heroSpeciesPrev" type="button" aria-label="Espécie anterior">‹</button>
+            <button class="hero-species-arrow next" id="heroSpeciesNext" type="button" aria-label="Próxima espécie">›</button>
+          </div>
+          <div class="hero-species-dots" id="heroSpeciesDots" aria-label="Escolher espécie"></div>
+          <div class="hero-species-actions">
+            <a class="btn btn-wa" id="heroSpeciesWa" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Tenho%20interesse%20numa%20%C3%A1rvore%20adulta." target="_blank" rel="noopener">Solicitar</a>
+            <button class="btn btn-ghost" id="heroSpeciesSim" type="button">Simular no meu jardim</button>
           </div>
         </div>
 
@@ -958,48 +1020,71 @@
         </div>
       </section>
 <!-- SIMULADOR DE JARDIM -->
-<section class="section simulador-band" id="simulador">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">Simulador de jardim</span>
-      <h2>Veja como fica na sua casa</h2>
-      <p>Mande a foto do seu espaço, toque nos lugares e coloque as árvores. O prompt sai pronto para gerar no Flow.</p>
-    </div>
-    <div class="sim-layout">
-      <div class="sim-photo" id="simPhoto" aria-label="Foto do jardim — toque para marcar um ponto">
-        <img class="sim-img" id="simImg" alt="Foto do jardim" hidden />
-        <div class="sim-empty" id="simEmpty">
-          <div>
-            <p>Envie a foto do seu jardim ou use a foto de exemplo.</p>
-            <div class="hero-actions">
-              <label class="btn btn-wa" for="simUpload">Enviar foto do jardim</label>
-              <button class="btn btn-ghost" id="simExample" type="button">Usar foto de exemplo</button>
+      <section class="section simulator" id="simulador">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">Simulador de jardim</span>
+            <h2>Veja a sua árvore no seu jardim antes de pedir</h2>
+            <p>Envie a foto do seu jardim, toque onde quer cada planta e escolha no catálogo. A gente monta o prompt com as coordenadas para gerar a simulação no Google Flow.</p>
+          </div>
+          <ol class="sim-steps reveal">
+            <li><b>1</b><span>Envie a foto do seu jardim</span></li>
+            <li><b>2</b><span>Toque no local de cada planta</span></li>
+            <li><b>3</b><span>Escolha a espécie no catálogo</span></li>
+            <li><b>4</b><span>Gere a simulação no Google Flow</span></li>
+          </ol>
+          <div class="sim-grid">
+            <div class="sim-stage">
+              <div class="sim-preselect" id="simPreselect" hidden><span id="simPreselectText"></span><button id="simPreselectClear" type="button" aria-label="Limpar planta escolhida">×</button></div>
+              <div class="sim-dropzone" id="simDropzone">
+                <img class="sim-drop-bg" id="simDropBg" alt="" aria-hidden="true" />
+                <h3>Envie a foto do seu jardim</h3>
+                <p>Arraste a imagem aqui ou escolha um arquivo do seu aparelho. A foto não sai do seu aparelho.</p>
+                <div class="sim-drop-actions">
+                  <label class="btn btn-dark" for="simFile">Escolher foto</label>
+                  <button class="btn btn-ghost-dark" id="simExample" type="button">Usar foto de exemplo</button>
+                </div>
+                <input type="file" id="simFile" accept="image/*" hidden />
+              </div>
+              <div class="sim-photo" id="simPhotoWrap" hidden>
+                <div class="sim-frame" id="simFrame">
+                  <img id="simImg" alt="Foto do jardim com os pontos marcados" />
+                  <div id="simMarkers"></div>
+                  <div class="sim-ghost" id="simGhost" hidden></div>
+                </div>
+                <div class="sim-photo-meta"><span id="simPhotoInfo"></span><button id="simChangePhoto" type="button">Trocar foto</button></div>
+                <p class="sim-hint">Toque na foto para marcar onde vai cada planta. Arraste os pinos para ajustar o lugar.</p>
+              </div>
             </div>
-            <input type="file" id="simUpload" accept="image/*" hidden />
+            <div class="sim-side">
+              <div class="sim-count"><strong id="simCount">0 plantas</strong><button id="simClear" type="button">Limpar plantas</button></div>
+              <ul class="sim-list" id="simList">
+                <li class="sim-list-empty">Nenhuma planta marcada ainda. Toque na foto e escolha uma espécie do catálogo.</li>
+              </ul>
+              <div class="sim-prompt">
+                <label for="simPrompt">Prompt para o Google Flow</label>
+                <textarea id="simPrompt" readonly></textarea>
+                <div class="sim-prompt-actions">
+                  <button class="btn btn-dark" id="simCopy" type="button">Copiar prompt</button>
+                  <button class="btn btn-ghost-dark" id="simDownload" type="button">Baixar foto marcada</button>
+                  <a class="sim-flow-link" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Abrir o Google Flow →</a>
+                </div>
+                <p class="sim-note">A geração acontece no Google Flow: copie o prompt, abra o Flow e cole junto com a foto do seu jardim.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="sim-panel">
-        <h3>1. Escolha a planta</h3>
-        <p class="hint">Toque numa planta da lista e depois toque na foto para marcá-la. Arraste o pino para ajustar e use o controle de porte.</p>
-        <div class="sim-list" id="simList" role="listbox" aria-label="Plantas do catálogo"></div>
-        <div class="sim-size" id="simSizeWrap" hidden>
-          <label for="simSize">Porte da planta selecionada: <span id="simSizeLabel">médio</span></label>
-          <input type="range" id="simSize" min="40" max="160" value="90" />
+        <div class="sim-backdrop" id="simBackdrop" hidden></div>
+        <div class="sim-picker" id="simPicker" role="dialog" aria-modal="true" aria-label="Escolher planta" hidden>
+          <div class="sim-picker-head"><strong>Escolher planta</strong><button id="simPickerClose" type="button" aria-label="Fechar">×</button></div>
+          <p class="sim-picker-point" id="simPickerPoint"></p>
+          <input id="simPickerSearch" type="search" placeholder="Buscar planta..." aria-label="Buscar planta" />
+          <ul class="sim-plant-list" id="simPlantList"></ul>
+          <p class="sim-picker-foot">Catálogo · 12 plantas · role para ver todas</p>
+          <button class="sim-picker-cancel" id="simPickerCancel" type="button">Cancelar</button>
         </div>
-        <div class="sim-prompt">
-          <label for="simPromptText">Prompt pronto para o Flow</label>
-          <textarea id="simPromptText" readonly placeholder="Marque ao menos um ponto na foto para montar o prompt."></textarea>
-        </div>
-        <div class="sim-actions">
-          <button class="btn btn-dark" id="simCopy" type="button">Copiar prompt</button>
-          <a class="btn btn-wa" id="simFlow" href="#" target="_blank" rel="noopener">Abrir no Flow</a>
-          <button class="btn btn-soft" id="simClear" type="button">Limpar pontos</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="sim-toast" id="simToast" role="status" hidden></div>
+      </section>
 
       <!-- MUDA × ADULTA -->
       <section class="section">
@@ -1605,7 +1690,7 @@
         var heroTitle = document.querySelector(".hero h1");
         var heroCtas = document.querySelectorAll(".hero .hero-in a");
         var heroFacts = document.querySelector(".hero-facts");
-         var heroCarousel = document.querySelector(".hero-carousel");
+         var heroSpecies = document.querySelector(".hero-species");
         function guardBubble() {
           // O balão é posicionado por MEDIÇÃO DIRETA, a cada quadro, em
           // coordenadas da TELA (ele é fixo, no body, acima do hero):
@@ -1642,7 +1727,7 @@
           function hitsAny(top, bot) {
             if (heroTitle && bandHitAt(top, bot, heroTitle.getBoundingClientRect())) return true;
             if (heroFacts && bandHitAt(top, bot, heroFacts.getBoundingClientRect())) return true;
-             if (heroCarousel && bandHitAt(top, bot, heroCarousel.getBoundingClientRect())) return true;
+             if (heroSpecies && bandHitAt(top, bot, heroSpecies.getBoundingClientRect())) return true;
             if (heroCtas) {
               for (var ci = 0; ci < heroCtas.length; ci++) {
                 if (bandHitAt(top, bot, heroCtas[ci].getBoundingClientRect())) return true;
@@ -2884,247 +2969,375 @@
           });
         });
       })();
-    // Carrossel de espécies no hero: setas, bolinhas e deslize (espelha o carrossel de vídeos)
-(function () {
-  var HERO_SPECIES = [
-    { name: "Palmeira Canariense", sci: "Phoenix canariensis", imgAlt: "Palmeira canariense adulta, de tronco grosso e copa majestosa, contra o céu azul", wa: "Olá! Tenho interesse numa palmeira canariense adulta. Vou mandar a foto do meu espaço." },
-    { name: "Oliveira", sci: "Olea europaea", imgAlt: "Oliveira centenária de tronco retorcido e escultural, pronta para transplante no viveiro", wa: "Olá! Tenho interesse numa oliveira adulta. Vou mandar a foto do meu espaço." },
-    { name: "Tamareira da Índia", sci: "Phoenix sylvestris", imgAlt: null, wa: "Olá! Tenho interesse numa tamareira da Índia adulta. Vou mandar a foto do meu espaço." },
-    { name: "Latania Azul", sci: "Latania loddigesii", imgAlt: null, wa: "Olá! Tenho interesse numa latania azul adulta. Vou mandar a foto do meu espaço." },
-    { name: "Latania Vermelha", sci: "Latania commersonii", imgAlt: null, wa: "Olá! Tenho interesse numa latania vermelha adulta. Vou mandar a foto do meu espaço." },
-    { name: "Palmeira Pescoço Marrom", sci: "Dypsis leptocheilos", imgAlt: null, wa: "Olá! Tenho interesse numa palmeira pescoço marrom adulta. Vou mandar a foto do meu espaço." },
-    { name: "Castanheira Portuguesa", sci: "Castanea sativa", imgAlt: null, wa: "Olá! Tenho interesse numa castanheira portuguesa adulta. Vou mandar a foto do meu espaço." },
-    { name: "Aroeira Pimenteira", sci: "Schinus terebinthifolia", imgAlt: null, wa: "Olá! Tenho interesse numa aroeira pimenteira adulta. Vou mandar a foto do meu espaço." },
-    { name: "Pândano", sci: "Pandanus utilis", imgAlt: null, wa: "Olá! Tenho interesse num pândano adulto. Vou mandar a foto do meu espaço." },
-    { name: "Jangada Brava", sci: "Heliocarpus americanus", imgAlt: null, wa: "Olá! Tenho interesse numa jangada brava adulta. Vou mandar a foto do meu espaço." },
-    { name: "Aldrago", sci: "Pterocarpus violaceus", imgAlt: null, wa: "Olá! Tenho interesse num aldrago adulto. Vou mandar a foto do meu espaço." },
-    { name: "Jabuticabeira", sci: "Plinia cauliflora", imgAlt: "Jabuticabeira adulta formada no viveiro, com a mão no tronco mostrando o porte", wa: "Olá! Tenho interesse numa jabuticabeira adulta." }
-  ];
-  var track = document.getElementById("heroTrack");
-  if (!track) return;
-  function photoOf(sp) {
-    if (!sp.imgAlt) return null;
-    var img = document.querySelector('img[alt="' + sp.imgAlt + '"]');
-    return img ? img.getAttribute("src") : null;
-  }
-  HERO_SPECIES.forEach(function (sp) {
-    var card = document.createElement("article");
-    card.className = "hero-card";
-    var src = photoOf(sp);
-    var media = src
-      ? '<img src="' + src + '" alt="' + sp.name + ' adulta" loading="lazy" />'
-      : '<div class="ph" aria-hidden="true">' + sp.name.charAt(0) + "</div>";
-    card.innerHTML = media
-      + '<div class="body"><h3>' + sp.name + "</h3>"
-      + '<p class="sci">' + sp.sci + "</p>"
-      + '<a class="btn btn-wa" href="https://wa.me/5538999122604?text=' + encodeURIComponent(sp.wa) + '" target="_blank" rel="noopener">Solicitar ' + sp.name + "</a></div>";
-    track.appendChild(card);
-  });
-  var cards = Array.prototype.slice.call(track.querySelectorAll(".hero-card"));
-  var prev = document.getElementById("heroPrev");
-  var next = document.getElementById("heroNext");
-  var dotsWrap = document.getElementById("heroDots");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var behavior = reduceMotion ? "auto" : "smooth";
-  function cardStep() {
-    if (cards.length < 2) return cards[0] ? cards[0].offsetWidth : 0;
-    return cards[1].offsetLeft - cards[0].offsetLeft;
-  }
-  function currentIndex() {
-    var step = cardStep();
-    if (!step) return 0;
-    return Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step)));
-  }
-  function goTo(index) {
-    index = Math.max(0, Math.min(cards.length - 1, index));
-    track.scrollTo({ left: cards[index].offsetLeft - track.offsetLeft, behavior: behavior });
-  }
-  function refresh() {
-    var i = currentIndex();
-    var dots = dotsWrap.children;
-    for (var d = 0; d < dots.length; d++) {
-      dots[d].classList.toggle("active", d === i);
-      dots[d].setAttribute("aria-current", d === i ? "true" : "false");
-    }
-    var maxScroll = track.scrollWidth - track.clientWidth - 4;
-    prev.disabled = track.scrollLeft <= 4;
-    next.disabled = track.scrollLeft >= maxScroll;
-  }
-  cards.forEach(function (card, i) {
-    var dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "carousel-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", "Ir para a espécie " + (i + 1) + " de " + cards.length);
-    dot.addEventListener("click", function () { goTo(i); });
-    dotsWrap.appendChild(dot);
-  });
-  prev.addEventListener("click", function () { goTo(currentIndex() - 1); });
-  next.addEventListener("click", function () { goTo(currentIndex() + 1); });
-  track.addEventListener("scroll", function () { window.requestAnimationFrame(refresh); });
-  refresh();
-})();
+      // ---------- TopTree: card de espécies no hero + simulador de jardim ----------
+      (function () {
+        "use strict";
 
-// Simulador de jardim (mesmo comportamento do artefato Simulador de Jardim)
-(function () {
-  var FLOW_URL = "https://labs.google/fx/tools/flow"; // CONFIRMAR antes de publicar: mesmo link direto do artefato Simulador de Jardim (slug simulador-de-jardim)
-  var PLANTS = [
-    { name: "Palmeira Canariense", sci: "Phoenix canariensis", imgAlt: "Palmeira canariense adulta, de tronco grosso e copa majestosa, contra o céu azul" },
-    { name: "Oliveira", sci: "Olea europaea", imgAlt: "Oliveira centenária de tronco retorcido e escultural, pronta para transplante no viveiro" },
-    { name: "Tamareira da Índia", sci: "Phoenix sylvestris", imgAlt: null },
-    { name: "Latania Azul", sci: "Latania loddigesii", imgAlt: null },
-    { name: "Latania Vermelha", sci: "Latania commersonii", imgAlt: null },
-    { name: "Palmeira Pescoço Marrom", sci: "Dypsis leptocheilos", imgAlt: null },
-    { name: "Castanheira Portuguesa", sci: "Castanea sativa", imgAlt: null },
-    { name: "Aroeira Pimenteira", sci: "Schinus terebinthifolia", imgAlt: null },
-    { name: "Pândano", sci: "Pandanus utilis", imgAlt: null },
-    { name: "Jangada Brava", sci: "Heliocarpus americanus", imgAlt: null },
-    { name: "Aldrago", sci: "Pterocarpus violaceus", imgAlt: null },
-    { name: "Jabuticabeira", sci: "Plinia cauliflora", imgAlt: "Jabuticabeira adulta formada no viveiro, com a mão no tronco mostrando o porte" }
-  ];
-  var photo = document.getElementById("simPhoto");
-  var img = document.getElementById("simImg");
-  var empty = document.getElementById("simEmpty");
-  var list = document.getElementById("simList");
-  var sizeWrap = document.getElementById("simSizeWrap");
-  var sizeInput = document.getElementById("simSize");
-  var sizeLabel = document.getElementById("simSizeLabel");
-  var promptText = document.getElementById("simPromptText");
-  var flowBtn = document.getElementById("simFlow");
-  if (!photo || !list) return;
-  var pins = [];
-  var selected = null;
-  var activePlant = null;
-  var seq = 0;
-  function photoOf(pl) {
-    if (!pl.imgAlt) return null;
-    var el = document.querySelector('img[alt="' + pl.imgAlt + '"]');
-    return el ? el.getAttribute("src") : null;
-  }
-  function sizeName(v) { return v < 70 ? "pequeno" : v > 110 ? "grande" : "médio"; }
-  PLANTS.forEach(function (pl) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "sim-item";
-    b.setAttribute("role", "option");
-    var src = photoOf(pl);
-    var thumb = src ? '<span class="thumb"><img src="' + src + '" alt="" /></span>'
-      : '<span class="thumb" aria-hidden="true">' + pl.name.charAt(0) + "</span>";
-    b.innerHTML = thumb + "<span><strong>" + pl.name + "</strong><span>" + pl.sci + "</span></span>";
-    b.addEventListener("click", function () {
-      activePlant = pl;
-      Array.prototype.forEach.call(list.children, function (c) { c.classList.remove("active"); });
-      b.classList.add("active");
-    });
-    list.appendChild(b);
-  });
-  function setPhoto(src) {
-    img.src = src;
-    img.hidden = false;
-    empty.style.display = "none";
-  }
-  document.getElementById("simUpload").addEventListener("change", function (e) {
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function () { setPhoto(r.result); };
-    r.readAsDataURL(f);
-  });
-  document.getElementById("simExample").addEventListener("click", function () {
-    var ex = document.querySelector('img[alt="Entrada de residência de alto padrão ladeada por palmeiras adultas"]');
-    if (ex) setPhoto(ex.getAttribute("src"));
-  });
-  function renderPins() {
-    Array.prototype.slice.call(photo.querySelectorAll(".sim-pin")).forEach(function (p) { p.remove(); });
-    pins.forEach(function (pin) {
-      var el = document.createElement("div");
-      el.className = "sim-pin" + (selected === pin ? " selected" : "");
-      el.style.left = pin.x + "%";
-      el.style.top = pin.y + "%";
-      el.innerHTML = '<div class="dot"></div><div class="tag">' + pin.plant.name + "</div>";
-      el.addEventListener("pointerdown", function (e) {
-        e.preventDefault();
-        selected = pin;
-        sizeWrap.hidden = false;
-        sizeInput.value = pin.size;
-        sizeLabel.textContent = sizeName(pin.size);
-        renderPins();
-        var rect = photo.getBoundingClientRect();
-        function move(ev) {
-          pin.x = Math.max(1, Math.min(99, (ev.clientX - rect.left) / rect.width * 100));
-          pin.y = Math.max(1, Math.min(99, (ev.clientY - rect.top) / rect.height * 100));
-          el.style.left = pin.x + "%";
-          el.style.top = pin.y + "%";
+        var WA_NUMBER = "5538999122604";
+        var FLOW_URL = "https://labs.google/fx/tools/flow";
+
+        /* Catálogo único: o card do hero e o simulador usam as mesmas 12 espécies. */
+        var PLANTS = [
+          { id: "canariense", name: "Phoenix Canariense", sci: "Phoenix canariensis", kind: "Palmeira", tag: "Estoque limitado", size: "grande", img: "assets/vh/canariense.webp", desc: "palmeira adulta de tronco grosso e copa majestosa, presença de resort", wa: "Olá! Tenho interesse numa Phoenix Canariense adulta." },
+          { id: "canariense-7m", name: "Canariense (7 metros)", sci: "Phoenix canariensis", kind: "Palmeira", tag: "Espécie rara", size: "grande", img: "assets/vh/canariense-7m.webp", desc: "canariense adulta de 7 metros de altura, tronco grosso e copa simétrica", wa: "Olá! Tenho interesse numa canariense adulta de 7 metros." },
+          { id: "canariense-5m", name: "Canariense 5M", sci: "Phoenix canariensis", kind: "Palmeira", tag: "Exemplar único", size: "grande", img: "assets/vh/canariense.webp", desc: "canariense adulta de 5 metros, exemplar único", wa: "Olá! Tenho interesse numa canariense adulta de 5 metros." },
+          { id: "oliveira-300", name: "Oliveira 300 Anos", sci: "Olea europaea", kind: "Árvore", tag: "Exemplar único", size: "grande", img: "assets/vh/oliveira-300.webp", desc: "oliveira adulta de 300 anos, tronco retorcido e escultural", wa: "Olá! Tenho interesse numa oliveira adulta de 300 anos." },
+          { id: "oliveira-centenaria", name: "Oliveiras Centenárias", sci: "Olea europaea", kind: "Árvore", tag: "Centenário", size: "grande", img: "assets/vh/oliveira-centenaria.webp", desc: "oliveira centenária de tronco escultural e copa prateada", wa: "Olá! Tenho interesse numa oliveira centenária." },
+          { id: "oliveira-100", name: "Oliveira 100 Anos", sci: "Olea europaea", kind: "Árvore", tag: "Estoque limitado", size: "grande", img: "assets/vh/oliveira-100.webp", desc: "oliveira adulta de 100 anos, tronco retorcido e elegante", wa: "Olá! Tenho interesse numa oliveira adulta de 100 anos." },
+          { id: "barriguda", name: "Barrigudas", sci: "Ceiba speciosa", kind: "Árvore", tag: "", size: "grande", img: "assets/vh/barriguda.webp", desc: "barriguda adulta de tronco abaulado e copa ampla", wa: "Olá! Tenho interesse numa barriguda adulta." },
+          { id: "tamareira-medjool", name: "Tamareira Medjool", sci: "Phoenix dactylifera", kind: "Palmeira", tag: "Espécie rara", size: "grande", img: "assets/vh/tamareira-medjool.webp", desc: "tamareira Medjool adulta, palmeira de frutos nobres", wa: "Olá! Tenho interesse numa tamareira Medjool adulta." },
+          { id: "tamareira", name: "Tamareiras", sci: "Phoenix dactylifera", kind: "Palmeira", tag: "", size: "grande", img: "assets/vh/tamareira.webp", desc: "tamareira adulta de porte imponente", wa: "Olá! Tenho interesse numa tamareira adulta." },
+          { id: "cavalinesia", name: "Cavalinesia", sci: "Cavanillesia arborea", kind: "Árvore", tag: "Exemplar único", size: "grande", img: "assets/vh/cavalinesia.webp", desc: "cavalinesia adulta de tronco claro e copa leve", wa: "Olá! Tenho interesse numa cavalinesia adulta." },
+          { id: "baoba", name: "Baobá", sci: "Adansonia digitata", kind: "Árvore", tag: "Espécie rara", size: "grande", img: "assets/vh/baoba.webp", desc: "baobá adulto de tronco monumental", wa: "Olá! Tenho interesse num baobá adulto." },
+          { id: "jabuticabeira", name: "Jabuticabeiras", sci: "Plinia cauliflora", kind: "Árvore", tag: "Estoque limitado", size: "medio", img: "assets/vh/jabuticabeiras.webp", desc: "jabuticabeira adulta que frutifica no próprio tronco", wa: "Olá! Tenho interesse numa jabuticabeira adulta." }
+        ];
+        var SIZE_LABEL = { pequeno: "porte pequeno", medio: "porte médio", grande: "porte grande" };
+
+        function $(id) { return document.getElementById(id); }
+        function fmt(n) { return n.toFixed(1).replace(".", ","); }
+        function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+        function plantById(id) {
+          for (var i = 0; i < PLANTS.length; i++) if (PLANTS[i].id === id) return PLANTS[i];
+          return PLANTS[0];
         }
-        function up() {
-          window.removeEventListener("pointermove", move);
-          window.removeEventListener("pointerup", up);
-          buildPrompt();
+
+        /* ================= Card de espécies (hero) ================= */
+        var track = $("heroSpeciesTrack");
+        var viewport = $("heroSpeciesViewport");
+        var dotsWrap = $("heroSpeciesDots");
+        var numEl = $("heroSpeciesNum");
+        var waBtn = $("heroSpeciesWa");
+        var simBtn = $("heroSpeciesSim");
+        var current = 0;
+
+        function goTo(i) {
+          current = Math.max(0, Math.min(PLANTS.length - 1, i));
+          track.style.transform = "translateX(-" + current * 100 + "%)";
+          numEl.textContent = String(current + 1);
+          waBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(PLANTS[current].wa);
+          var dots = dotsWrap.querySelectorAll("button");
+          for (var d = 0; d < dots.length; d++) {
+            if (d === current) dots[d].setAttribute("aria-current", "true");
+            else dots[d].removeAttribute("aria-current");
+          }
         }
-        window.addEventListener("pointermove", move);
-        window.addEventListener("pointerup", up);
-      });
-      photo.appendChild(el);
-    });
-  }
-  photo.addEventListener("click", function (e) {
-    if (e.target.closest(".sim-pin") || e.target.closest("#simEmpty")) return;
-    if (!activePlant) { list.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
-    if (img.hidden) return;
-    var rect = photo.getBoundingClientRect();
-    var pin = {
-      id: ++seq,
-      plant: activePlant,
-      x: (e.clientX - rect.left) / rect.width * 100,
-      y: (e.clientY - rect.top) / rect.height * 100,
-      size: 90
-    };
-    pins.push(pin);
-    selected = pin;
-    sizeWrap.hidden = false;
-    sizeInput.value = 90;
-    sizeLabel.textContent = "médio";
-    renderPins();
-    buildPrompt();
-  });
-  sizeInput.addEventListener("input", function () {
-    if (!selected) return;
-    selected.size = parseInt(sizeInput.value, 10);
-    sizeLabel.textContent = sizeName(selected.size);
-    buildPrompt();
-  });
-  function buildPrompt() {
-    if (!pins.length) { promptText.value = ""; return; }
-    var lines = pins.map(function (pin, i) {
-      return (i + 1) + ". " + pin.plant.name + " (" + pin.plant.sci + ") em x=" + pin.x.toFixed(0) + "%, y=" + pin.y.toFixed(0) + "%, porte " + sizeName(pin.size) + ".";
-    });
-    promptText.value = "Simulação de jardim com árvores adultas TopTree, a partir da foto do jardim do cliente. Adicionar as plantas adultas nas posições indicadas (coordenadas em % da largura e da altura da foto):\n" + lines.join("\n") + "\nManter a casa, o piso, a luz e a perspectiva da foto original. Estilo fotorrealista, luz natural, jardim pronto e harmonioso, sem alterar a arquitetura.";
-  }
-  document.getElementById("simCopy").addEventListener("click", function () {
-    if (!promptText.value) return;
-    var btn = document.getElementById("simCopy");
-    function done() {
-      var label = btn.textContent;
-      btn.textContent = "Prompt copiado!";
-      window.setTimeout(function () { btn.textContent = label; }, 2000);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(promptText.value).then(done, function () {
-        promptText.select(); document.execCommand("copy"); done();
-      });
-    } else { promptText.select(); document.execCommand("copy"); done(); }
-  });
-  document.getElementById("simClear").addEventListener("click", function () {
-    pins = []; selected = null; sizeWrap.hidden = true; renderPins(); buildPrompt();
-  });
-  if (FLOW_URL) { flowBtn.href = FLOW_URL; }
-  else {
-    flowBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (promptText.value && navigator.clipboard) navigator.clipboard.writeText(promptText.value);
-      alert("O link direto do Flow ainda será configurado — o prompt já está copiado.");
-    });
-  }
-})();
+        if (track && viewport) {
+          for (var di = 0; di < PLANTS.length; di++) {
+            (function (idx) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.setAttribute("aria-label", "Ver " + PLANTS[idx].name);
+              b.addEventListener("click", function () { goTo(idx); });
+              dotsWrap.appendChild(b);
+            })(di);
+          }
+          $("heroSpeciesPrev").addEventListener("click", function () { goTo(current - 1); });
+          $("heroSpeciesNext").addEventListener("click", function () { goTo(current + 1); });
+          var tx = 0, ty = 0, tracking = false;
+          viewport.addEventListener("touchstart", function (e) {
+            if (e.touches.length !== 1) return;
+            tracking = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+          }, { passive: true });
+          viewport.addEventListener("touchend", function (e) {
+            if (!tracking) return; tracking = false;
+            var dx = e.changedTouches[0].clientX - tx;
+            var dy = e.changedTouches[0].clientY - ty;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              goTo(current + (dx < 0 ? 1 : -1));
+            }
+          }, { passive: true });
+          goTo(0);
+        }
+        if (simBtn) {
+          simBtn.addEventListener("click", function () {
+            window.__toptreeSimPreselect = PLANTS[current].id;
+            var sec = $("simulador");
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+            if (typeof window.__toptreeSimShowPreselect === "function") window.__toptreeSimShowPreselect();
+          });
+        }
+
+        /* ================= Simulador de jardim ================= */
+        var state = { hasPhoto: false, photoName: "", placements: [], pending: null, selectedUid: null, uidSeq: 0 };
+        /* Volta 2: foto de exemplo como pano de fundo do dropzone vazio — mesma foto do hero, sem duplicar bytes. */
+        (function () { var bg = document.getElementById("simDropBg"), hero = document.querySelector(".hero-bg"); if (bg && hero && hero.src) bg.src = hero.src; })();
+        var dropzone = $("simDropzone"), fileInput = $("simFile"), photoWrap = $("simPhotoWrap"),
+            frame = $("simFrame"), img = $("simImg"), markersEl = $("simMarkers"), ghost = $("simGhost"),
+            photoInfo = $("simPhotoInfo"), listEl = $("simList"), countEl = $("simCount"),
+            promptEl = $("simPrompt"), toastEl = $("simToast"),
+            picker = $("simPicker"), backdrop = $("simBackdrop"), plantListEl = $("simPlantList"),
+            searchEl = $("simPickerSearch"), pointEl = $("simPickerPoint"),
+            preselectEl = $("simPreselect"), preselectText = $("simPreselectText");
+        if (!frame) return;
+
+        var toastTimer = null;
+        function toast(msg) {
+          toastEl.textContent = msg; toastEl.hidden = false;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3500);
+        }
+        function renderPrompt() {
+          if (!state.hasPhoto) {
+            promptEl.value = "Envie a foto do seu jardim para começar. Depois toque na foto onde vai cada planta e escolha a espécie no catálogo — o prompt para o Google Flow aparece aqui.";
+            return;
+          }
+          if (!state.placements.length) {
+            promptEl.value = "Foto carregada. Agora toque na foto para marcar onde vai cada planta e escolha a espécie no catálogo.";
+            return;
+          }
+          var lines = [];
+          lines.push("Edite a foto do jardim anexada usando-a como imagem de referência. Mantenha exatamente o mesmo enquadramento, ângulo, iluminação, cores e todos os elementos já existentes na foto. Adicione apenas as plantas listadas abaixo, de forma fotorrealista, plantadas no solo com sombra natural coerente com a luz da cena e perspectiva correta (plantas mais ao fundo devem parecer proporcionalmente menores).");
+          lines.push("");
+          lines.push("Plantas a adicionar (coordenadas em % da imagem, origem no canto superior esquerdo — x da esquerda para a direita, y de cima para baixo):");
+          state.placements.forEach(function (p, i) {
+            var pl = plantById(p.plantId);
+            lines.push((i + 1) + ". " + pl.name + " (" + pl.sci + ") — " + pl.desc + ", " + SIZE_LABEL[p.size] + " — plantar no ponto x=" + fmt(p.x) + "%, y=" + fmt(p.y) + "% da imagem. Use a foto de referência desta planta como base da aparência.");
+          });
+          lines.push("");
+          lines.push("Não altere a casa, o gramado, caminhos ou qualquer outro elemento. Resultado: uma única imagem fotorrealista do jardim já com as plantas instaladas nos pontos indicados.");
+          promptEl.value = lines.join("\n");
+        }
+        function renderCount() {
+          var n = state.placements.length;
+          countEl.textContent = n + (n === 1 ? " planta" : " plantas");
+        }
+        function renderMarkers() {
+          markersEl.innerHTML = "";
+          state.placements.forEach(function (p, i) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "sim-marker" + (p.uid === state.selectedUid ? " sel" : "");
+            b.style.left = p.x + "%"; b.style.top = p.y + "%";
+            b.textContent = String(i + 1);
+            b.setAttribute("aria-label", "Planta " + (i + 1) + ": " + plantById(p.plantId).name);
+            b.addEventListener("click", function (e) { e.stopPropagation(); selectPlacement(p.uid, true); });
+            attachDrag(b, p);
+            markersEl.appendChild(b);
+          });
+        }
+        function attachDrag(el, p) {
+          el.addEventListener("pointerdown", function (e) {
+            e.preventDefault(); e.stopPropagation();
+            el.setPointerCapture(e.pointerId);
+            var rect = frame.getBoundingClientRect();
+            var moved = false;
+            function onMove(ev) {
+              moved = true;
+              var x = (ev.clientX - rect.left) / rect.width * 100;
+              var y = (ev.clientY - rect.top) / rect.height * 100;
+              p.x = Math.max(2, Math.min(98, x));
+              p.y = Math.max(4, Math.min(99, y));
+              el.style.left = p.x + "%"; el.style.top = p.y + "%";
+              renderList(); renderPrompt();
+            }
+            function onUp() {
+              el.removeEventListener("pointermove", onMove);
+              el.removeEventListener("pointerup", onUp);
+              if (!moved) selectPlacement(p.uid, true);
+              renderAll();
+            }
+            el.addEventListener("pointermove", onMove);
+            el.addEventListener("pointerup", onUp);
+          });
+        }
+        function renderList() {
+          listEl.innerHTML = "";
+          if (!state.placements.length) {
+            var li0 = document.createElement("li");
+            li0.className = "sim-list-empty";
+            li0.textContent = "Nenhuma planta marcada ainda. Toque na foto e escolha uma espécie do catálogo.";
+            listEl.appendChild(li0);
+            return;
+          }
+          state.placements.forEach(function (p) {
+            var pl = plantById(p.plantId);
+            var li = document.createElement("li");
+            li.className = "sim-item" + (p.uid === state.selectedUid ? " sel" : "");
+            li.innerHTML =
+              '<img src="' + esc(pl.img) + '" alt="">' +
+              '<div class="sim-item-body"><b>' + esc(pl.name) + '</b>' +
+              '<span>x ' + fmt(p.x) + '% · y ' + fmt(p.y) + '%</span></div>' +
+              '<select aria-label="Porte da planta">' +
+              '<option value="pequeno"' + (p.size === "pequeno" ? " selected" : "") + '>Pequena</option>' +
+              '<option value="medio"' + (p.size === "medio" ? " selected" : "") + '>Média</option>' +
+              '<option value="grande"' + (p.size === "grande" ? " selected" : "") + '>Grande</option>' +
+              '</select>' +
+              '<button class="sim-item-del" type="button" aria-label="Excluir planta">×</button>';
+            li.addEventListener("click", function () { selectPlacement(p.uid, false); });
+            li.querySelector("select").addEventListener("change", function (e) {
+              p.size = e.target.value; renderPrompt(); e.stopPropagation();
+            });
+            li.querySelector("select").addEventListener("click", function (e) { e.stopPropagation(); });
+            li.querySelector(".sim-item-del").addEventListener("click", function (e) {
+              e.stopPropagation(); removePlacement(p.uid);
+            });
+            listEl.appendChild(li);
+          });
+        }
+        function renderAll() { renderMarkers(); renderList(); renderCount(); renderPrompt(); }
+        function selectPlacement(uid, scroll) {
+          state.selectedUid = uid;
+          renderMarkers(); renderList();
+          if (scroll) {
+            var items = listEl.querySelectorAll(".sim-item");
+            var idx = -1;
+            state.placements.forEach(function (p, i) { if (p.uid === uid) idx = i; });
+            if (items[idx]) items[idx].scrollIntoView({ block: "nearest" });
+          }
+        }
+        function removePlacement(uid) {
+          state.placements = state.placements.filter(function (p) { return p.uid !== uid; });
+          if (state.selectedUid === uid) state.selectedUid = null;
+          renderAll();
+        }
+        function addPlacement(plantId, x, y) {
+          var pl = plantById(plantId);
+          state.placements.push({ uid: ++state.uidSeq, plantId: plantId, x: x, y: y, size: pl.size });
+          state.selectedUid = state.uidSeq;
+          renderAll();
+        }
+        function framePoint(e) {
+          var r = frame.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width * 100;
+          var y = (e.clientY - r.top) / r.height * 100;
+          return { x: Math.max(2, Math.min(98, x)), y: Math.max(4, Math.min(99, y)) };
+        }
+        function openPicker(x, y) {
+          state.pending = { x: x, y: y };
+          pointEl.textContent = "Ponto marcado: x = " + fmt(x) + "% · y = " + fmt(y) + "% da foto";
+          ghost.style.left = x + "%"; ghost.style.top = y + "%"; ghost.hidden = false;
+          searchEl.value = "";
+          renderPlantList("");
+          picker.hidden = false; backdrop.hidden = false;
+          searchEl.focus();
+        }
+        function closePicker() {
+          picker.hidden = true; backdrop.hidden = true; ghost.hidden = true; state.pending = null;
+        }
+        function renderPlantList(q) {
+          q = (q || "").toLowerCase();
+          plantListEl.innerHTML = "";
+          PLANTS.forEach(function (pl) {
+            var hay = (pl.name + " " + pl.sci + " " + pl.kind + " " + pl.tag).toLowerCase();
+            if (q && hay.indexOf(q) === -1) return;
+            var li = document.createElement("li");
+            li.innerHTML =
+              '<img src="' + esc(pl.img) + '" alt="">' +
+              '<div><b>' + esc(pl.name) + '</b><i>' + esc(pl.sci) + ' · ' + esc(pl.kind) + '</i></div>' +
+              (pl.tag ? '<span class="sim-plant-tag">' + esc(pl.tag) + '</span>' : '');
+            li.addEventListener("click", function () {
+              if (!state.pending) return;
+              addPlacement(pl.id, state.pending.x, state.pending.y);
+              closePicker();
+            });
+            plantListEl.appendChild(li);
+          });
+          if (!plantListEl.children.length) {
+            var li = document.createElement("li");
+            li.textContent = "Nenhuma planta encontrada.";
+            plantListEl.appendChild(li);
+          }
+        }
+        function showPreselect() {
+          var id = window.__toptreeSimPreselect;
+          if (!id) { preselectEl.hidden = true; return; }
+          var pl = plantById(id);
+          preselectText.textContent = "Planta escolhida: " + pl.name + " — toque na foto para plantar.";
+          preselectEl.hidden = false;
+        }
+        window.__toptreeSimShowPreselect = showPreselect;
+
+        frame.addEventListener("click", function (e) {
+          if (e.target.closest(".sim-marker")) return;
+          var pt = framePoint(e);
+          var pre = window.__toptreeSimPreselect;
+          if (pre) { addPlacement(pre, pt.x, pt.y); return; }
+          openPicker(pt.x, pt.y);
+        });
+        searchEl.addEventListener("input", function () { renderPlantList(searchEl.value); });
+        $("simPickerClose").addEventListener("click", closePicker);
+        $("simPickerCancel").addEventListener("click", closePicker);
+        backdrop.addEventListener("click", closePicker);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !picker.hidden) closePicker(); });
+        $("simPreselectClear").addEventListener("click", function () {
+          window.__toptreeSimPreselect = null; showPreselect();
+        });
+
+        function loadPhoto(src, name, w, h) {
+          img.src = src;
+          state.hasPhoto = true; state.photoName = name;
+          state.placements = []; state.selectedUid = null;
+          photoInfo.textContent = name + " · " + w + " × " + h + " px";
+          dropzone.hidden = true; photoWrap.hidden = false;
+          renderAll();
+        }
+        function handleFile(f) {
+          if (!/^image\//.test(f.type)) { toast("Escolha um arquivo de imagem."); return; }
+          var url = URL.createObjectURL(f);
+          var probe = new Image();
+          probe.onload = function () { loadPhoto(url, f.name, probe.naturalWidth, probe.naturalHeight); };
+          probe.onerror = function () { toast("Não consegui abrir essa imagem."); };
+          probe.src = url;
+        }
+        fileInput.addEventListener("change", function () {
+          var f = fileInput.files && fileInput.files[0];
+          if (f) handleFile(f);
+        });
+        dropzone.addEventListener("dragover", function (e) { e.preventDefault(); dropzone.classList.add("drag"); });
+        dropzone.addEventListener("dragleave", function () { dropzone.classList.remove("drag"); });
+        dropzone.addEventListener("drop", function (e) {
+          e.preventDefault(); dropzone.classList.remove("drag");
+          var f = e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) handleFile(f);
+        });
+        $("simExample").addEventListener("click", function () {
+          var hero = document.querySelector(".hero-bg");
+          if (!hero || !hero.src) { toast("Foto de exemplo indisponível."); return; }
+          var probe = new Image();
+          probe.onload = function () { loadPhoto(hero.src, "Foto de exemplo", probe.naturalWidth, probe.naturalHeight); };
+          probe.onerror = function () { toast("Não consegui abrir a foto de exemplo."); };
+          probe.src = hero.src;
+        });
+        $("simChangePhoto").addEventListener("click", function () { fileInput.click(); });
+        $("simClear").addEventListener("click", function () {
+          state.placements = []; state.selectedUid = null; renderAll();
+        });
+        $("simCopy").addEventListener("click", function () {
+          if (!state.placements.length) { toast("Adicione pelo menos uma planta primeiro."); return; }
+          var text = promptEl.value;
+          function done() { toast("Prompt copiado — cole no Google Flow."); var btn = $("simCopy"), label = btn.textContent; btn.textContent = "Prompt copiado!"; window.setTimeout(function () { btn.textContent = label; }, 2000); }
+          function fallbackCopy(t) {
+            promptEl.focus(); promptEl.select();
+            try { document.execCommand("copy"); } catch (err) { /* sem suporte */ }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+          } else { fallbackCopy(text); done(); }
+        });
+        $("simDownload").addEventListener("click", function () {
+          if (!state.hasPhoto || !state.placements.length) { toast("Adicione pelo menos uma planta primeiro."); return; }
+          var canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          var r = Math.max(16, canvas.width * 0.022);
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          state.placements.forEach(function (p, i) {
+            var cx = p.x / 100 * canvas.width, cy = p.y / 100 * canvas.height;
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = "#143d24"; ctx.fill();
+            ctx.lineWidth = Math.max(2, r * 0.12); ctx.strokeStyle = "#ffffff"; ctx.stroke();
+            ctx.fillStyle = "#ffffff"; ctx.font = "700 " + Math.round(r) + "px Archivo, sans-serif";
+            ctx.fillText(String(i + 1), cx, cy + 1);
+          });
+          var a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = "jardim-marcado.png";
+          a.click();
+        });
+
+        renderAll();
+        showPreselect();
+      })();
 </script>
   </body>
 </html>
