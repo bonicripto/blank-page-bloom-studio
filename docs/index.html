@@ -1472,6 +1472,14 @@
           // pro Beto. A previsão usa a faixa, não o retângulo atual do
           // balão, pra não oscilar. O balão NUNCA cobre os destaques.
           var cr = charEl.getBoundingClientRect();
+          // v3: sem Beto na tela, sem balao — o clamp fixo grudava o balao
+          // no topo/rodape da viewport cobrindo titulo e menu quando o Beto
+          // estava fora da vista (titulo do carrossel no mobile, menu no
+          // simulador). A fala volta sozinha quando ele entra na tela.
+          if (cr.bottom < -4 || cr.top > window.innerHeight + 4) {
+            bubble.classList.remove("show");
+            return;
+          }
           var bw = bubble.offsetWidth || 200;
           var bh = bubble.offsetHeight || 64;
           var center = cr.left + cr.width / 2;
