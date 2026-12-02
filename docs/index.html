@@ -117,7 +117,7 @@
       .btn svg { flex: none; }
 
       /* ---------- Hero ---------- */
-      .hero { position: relative; color: #fff; overflow: hidden; background: var(--green-950); padding-bottom: 25rem; } /* v2: banda vazia p/ o palco do Beto ficar ABAIXO dos Destaques e do carrossel */
+      .hero { position: relative; color: #fff; overflow: hidden; background: var(--green-950); } /* hero compacto (02/12): banda de 25rem removida — o Beto subiu pro vão do meio */
       .hero img.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .hero::after {
         content: ""; position: absolute; inset: 0;
@@ -132,7 +132,7 @@
          links recebem toque) pra nao bloquear o arrasto do mascote. */
       .hero .wrap { position: relative; z-index: 4; pointer-events: none; }
       .hero .wrap a { pointer-events: auto; }
-      .hero-in { position: relative; z-index: 4; pointer-events: none; padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(3.5rem, 8vw, 6rem); max-width: 40rem; }
+      .hero-in { position: relative; z-index: 4; pointer-events: none; padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(1.5rem, 3vw, 2.5rem); max-width: 40rem; } /* hero compacto (02/12): topo enxuto p/ a 1ª tela mostrar tudo sem rolar */
       .hero-in a { pointer-events: auto; }
       .hero .kicker { color: var(--gold-soft); font-size: 0.95rem; }
       .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.4rem); margin: 1rem 0 1.1rem; }
@@ -237,8 +237,8 @@
       .hero-species {
         position: absolute;
         z-index: 5;
-        /* hero (b) tem padding-bottom 25rem p/ o Beto: centra no conteudo, nao no padding */
-        top: calc(50% - 12.5rem);
+        /* hero compacto (02/12): centro em 44% — centrado (50%) o card cobria o 4º fato ("Em contrato") */
+        top: 44%;
         right: clamp(1rem, 4vw, 3.5rem);
         transform: translateY(-50%);
         width: min(370px, 36vw);
@@ -248,7 +248,7 @@
         border: 1px solid rgba(194, 155, 64, 0.45);
         border-radius: 22px;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-        padding: 1.35rem 1.35rem 1.25rem;
+        padding: 1.2rem 1.2rem 1.1rem;
         color: #f4f1e4;
       }
       .hero-species-head {
@@ -271,7 +271,7 @@
       .hero-species-viewport { position: relative; overflow: hidden; border-radius: 16px; }
       .hero-species-track { display: flex; transition: transform 0.45s ease; }
       .hero-species-slide { flex: 0 0 100%; min-width: 0; }
-      .hero-species-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #0f2013; }
+      .hero-species-media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 16px; background: #0f2013; } /* hero compacto (02/12): foto mais curta p/ o card caber acima dos fatos */
       .hero-species-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .hero-species-tag {
         position: absolute; left: 0.8rem; top: 0.8rem;
@@ -593,10 +593,11 @@
 
       /* ---------- Beto: bonequinho no hero ---------- */
       .beto-stage {
-        position: absolute; left: 0; right: 0; bottom: 6.4rem; height: 15.8rem;
+        /* hero compacto (02/12): o palco subiu pro MEIO do hero — o Beto fica parado no vão entre o texto e o card, sem mais a banda de baixo */
+        position: absolute; left: 0; right: 0; top: 50%; bottom: auto; transform: translateY(-50%); height: 15.8rem;
         z-index: 1; pointer-events: none; overflow: visible;
       }
-      @media (max-width: 760px) { .beto-stage { bottom: 10.2rem; height: 13.8rem; } }
+      @media (max-width: 760px) { .beto-stage { position: relative; top: auto; bottom: auto; left: auto; right: auto; transform: none; height: 13.8rem; margin-top: 0.5rem; } }
       .beto-walker {
         position: absolute; bottom: 0; left: auto; right: 1.5%;
         /* width: max-content é ESSENCIAL: sem ele, o left:0 que o
@@ -1683,6 +1684,10 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         function showBubble(text, force) {
           if (muted) return;
           if (!force && !chat.hidden) return;
+          // hero compacto (02/12): sem balão durante a caminhada — ele
+          // flutuava sem corpo sobre a foto do card enquanto o Beto ainda
+          // estava escondido atrás dele; a fala aparece quando ele para no vão
+          if (!force && mode === "walk") return;
           bubbleText.textContent = text;
           bubble.classList.add("show");
           if (bubbleTimer) window.clearTimeout(bubbleTimer);
@@ -2114,7 +2119,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
            percurso caminhando até o tronco de novo, acena e FICA
            PARADO ali, de frente — sem nunca sair da área marcada. */
         var WAVE_MS = 2600;     // tempo de cada parada acenando
-        var routeLeg = 0;       // 0: entrada direita->tronco · 1: tronco->direita · 2: direita->tronco (final)
+        var routeLeg = 0;       // percurso compacto (02/12): perna única direita->vão; sem volta (legado, sem uso)
         var waveA = document.getElementById("betoWaveA");
         var waveB = document.getElementById("betoWaveB");
         /* ----- Aceno em FOLHAS DE QUADROS a 30 FPS -----
@@ -2210,23 +2215,33 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           if (waveB) { waveB.style.opacity = "0"; waveB.style.zIndex = "2"; }
         }
         function zoneMinX() {
-          // BORDA ESQUERDA da área de caminhada (o retângulo vermelho do
-          // print): a metade direita do hero, a partir do tronco da
-          // palmeira da foto (~49% da largura no desktop). Ele NUNCA
-          // caminha pra esquerda daqui — nada de passar por trás das
-          // letras do hero. No desktop, a borda também nunca fica antes
-          // do fim do texto visível do hero. A borda direita da área é
-          // o maxX() de sempre (a extremidade direita do palco).
+          // PONTO DE PARADA (hero compacto, 02/12): o centro do VÃO entre o
+          // fim do texto do hero e o card de espécies — é ali que o Beto fica
+          // parado, de frente, acenando. Medido de verdade (texto + card),
+          // não por fração fixa, pra ficar certo em qualquer largura de tela.
+          // No celular (< 760 px) o card empilha e não há vão: volta a fração
+          // antiga (0.28), com o palco em faixa própria abaixo do card.
           var mx = maxX();
           var frac = stage.clientWidth < 760 ? 0.28 : 0.49;
           var z = Math.round(stage.clientWidth * frac);
           if (stage.clientWidth >= 760) {
             var lead = document.querySelector(".hero p.lead") || document.querySelector(".hero-in");
+            var sr = stage.getBoundingClientRect();
+            var afterText = 0;
             if (lead) {
-              var sr = stage.getBoundingClientRect();
               var lr = lead.getBoundingClientRect();
-              var afterText = lr.right - sr.left + 26;
-              if (afterText > z) z = afterText;
+              afterText = lr.right - sr.left + 26;
+            }
+            var sp = document.querySelector(".hero-species");
+            if (sp) {
+              var cr = sp.getBoundingClientRect();
+              var cardLeft = cr.left - sr.left;
+              // centro do vão, com o CORPO do Beto (charEl) centrado nele
+              var cw = (charEl && charEl.offsetWidth) || 100;
+              var gapC = Math.round((afterText + cardLeft) / 2 - cw / 2);
+              if (gapC > z) z = gapC;
+            } else if (afterText > z) {
+              z = afterText;
             }
           }
           if (z > mx - 60) z = mx - 60;
@@ -2355,6 +2370,8 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
                 showBubble("Oi! Passei pra dar um alô — clica em mim pra conversar!");
               }
               else if (a.after === "waveFinal") {
+                // recentra no vão: o giro arrasta o corpo ~30 px pra esquerda
+                x = zoneMinX(); applyPos();
                 mode = "face";
                 faceAnim = { kind: "waveFinal", t0: now };
                 beginWave();
@@ -2648,12 +2665,12 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
               // PARADO ali, sem sair da área nem virar vaivém infinito
               if (dir < 0 && x <= zoneMinX()) {
                 x = zoneMinX();
-                if (routeLeg === 0) { routeLeg = 1; startWaveStop(1, now); }
-                else startFinalStop(now);
+                // percurso compacto (02/12): entra da direita, acena no vão
+                // e FICA PARADO ali — sem voltar pra direita nem recomeçar
+                startFinalStop(now);
               } else if (dir > 0 && x >= maxX()) {
                 x = maxX();
-                if (routeLeg === 1) { routeLeg = 2; startWaveStop(-1, now); }
-                else startFinalStop(now);
+                startFinalStop(now);
               }
               applyPos();
               if (mode === "walk" && now >= pauseUntil) applyWalkMotion();
@@ -2666,7 +2683,8 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           applyPos();
           window.requestAnimationFrame(frame);
         } else {
-          walker.style.left = "auto"; walker.style.right = "6%"; walker.classList.add("paused");
+          // sem movimento: já nasce parado no vão (o right: 6% antigo cairia atrás do card)
+          walker.style.left = zoneMinX() + "px"; walker.style.right = "auto"; walker.classList.add("paused");
         }
 
         /* ----- Arrastar: livre pela tela inteira; solta e ele cai até a base ----- */
