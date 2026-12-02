@@ -237,7 +237,8 @@
       .hero-species {
         position: absolute;
         z-index: 5;
-        top: 50%;
+        /* hero (b) tem padding-bottom 25rem p/ o Beto: centra no conteudo, nao no padding */
+        top: calc(50% - 12.5rem);
         right: clamp(1rem, 4vw, 3.5rem);
         transform: translateY(-50%);
         width: min(370px, 36vw);
