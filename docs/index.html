@@ -404,12 +404,23 @@
       }
       .sim-prompt-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; align-items: center; }
       .sim-prompt-actions .btn { margin-top: 0; font-size: 1.12rem; padding: 0.85rem 1.2rem; }
-      .sim-flow-link { display: inline-flex; align-items: center; font-size: 1.15rem; font-weight: 700; color: var(--gold-soft); padding: 0.85rem 0.2rem; }
       .sim-prompt .btn-ghost-dark { color: #eef0e2; border-color: rgba(255,255,255,0.45); }
       .sim-prompt .btn-ghost-dark:hover { border-color: #eef0e2; background: rgba(255,255,255,0.08); }
       .sim-prompt .btn-dark { background: #c29b40; color: #07271a; }
       .sim-prompt .btn-dark:hover { background: #d9b77c; }
       .sim-note { font-size: 1.12rem; color: #c6cbb6; margin: 0.9rem 0 0; line-height: 1.55; }
+      .sim-status { display: flex; gap: 1rem; align-items: flex-start; background: var(--green-900); border: 1px solid rgba(194, 155, 64, 0.5); border-radius: 16px; padding: 1.1rem 1.2rem; margin-top: 1rem; }
+      .sim-status[hidden], #simRecheck[hidden] { display: none; }
+      .sim-status-text { flex: 1; min-width: 0; }
+      .sim-status-text p { margin: 0; font-size: 1.25rem; line-height: 1.5; color: #fff; }
+      .sim-status-sub { font-size: 1.12rem !important; color: #c6cbb6 !important; margin-top: 0.3rem !important; }
+      .sim-status-error .sim-spinner { display: none; }
+      .sim-spinner { flex: none; width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; border: 3px solid rgba(194, 155, 64, 0.3); border-top-color: #c29b40; animation: sim-spin 1s linear infinite; }
+      @keyframes sim-spin { to { transform: rotate(360deg); } }
+      #simRecheck { margin-top: 1rem; }
+      #simGenerate:disabled { opacity: 0.45; cursor: not-allowed; }
+      .sim-result img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.18); margin-top: 1rem; }
+      .sim-result-ok { font-family: var(--font-display); font-size: 1.5rem; color: #fff; margin: 0.9rem 0 0; }
       .sim-backdrop { position: fixed; inset: 0; background: rgba(7, 39, 26, 0.55); z-index: 60; }
       .sim-picker {
         position: fixed; z-index: 61; background: var(--surface);
@@ -1036,13 +1047,13 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           <div class="section-head reveal">
             <span class="kicker">Simulador de jardim</span>
             <h2>Veja a sua árvore no seu jardim antes de pedir</h2>
-            <p>Envie a foto do seu jardim, toque onde quer cada planta e escolha no catálogo. A gente monta o prompt com as coordenadas para gerar a simulação no Google Flow.</p>
+            <p>Envie a foto do seu jardim, toque onde quer cada planta e escolha no catálogo. A gente gera a simulação pra você — em 1 a 3 minutinhos ela aparece aqui mesmo.</p>
           </div>
           <ol class="sim-steps reveal">
             <li><b>1</b><span>Envie a foto do seu jardim</span></li>
             <li><b>2</b><span>Toque no local de cada planta</span></li>
             <li><b>3</b><span>Escolha a espécie no catálogo</span></li>
-            <li><b>4</b><span>Gere a simulação no Google Flow</span></li>
+            <li><b>4</b><span>Receba a simulação aqui mesmo</span></li>
           </ol>
           <div class="sim-grid">
             <div class="sim-stage">
@@ -1050,7 +1061,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
               <div class="sim-dropzone" id="simDropzone">
                 <img class="sim-drop-bg" id="simDropBg" alt="" aria-hidden="true" />
                 <h3>Envie a foto do seu jardim</h3>
-                <p>Arraste a imagem aqui ou escolha um arquivo do seu aparelho. A foto não sai do seu aparelho.</p>
+                <p>Arraste a imagem aqui ou escolha um arquivo do seu aparelho. A foto vai só pra nossa equipe gerar a sua simulação.</p>
                 <div class="sim-drop-actions">
                   <label class="btn btn-dark" for="simFile">Escolher foto</label>
                   <button class="btn btn-ghost-dark" id="simExample" type="button">Usar foto de exemplo</button>
@@ -1073,14 +1084,28 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
                 <li class="sim-list-empty">Nenhuma planta marcada ainda. Toque na foto e escolha uma espécie do catálogo.</li>
               </ul>
               <div class="sim-prompt">
-                <label for="simPrompt">Prompt para o Google Flow</label>
-                <textarea id="simPrompt" readonly></textarea>
+                <label>Gerar a simulação</label>
+                <p class="sim-note">A gente gera a imagem pra você — sem abrir nenhum outro aplicativo. Em 1 a 3 minutinhos a simulação aparece aqui mesmo, nesta página.</p>
                 <div class="sim-prompt-actions">
-                  <button class="btn btn-dark" id="simCopy" type="button">Copiar prompt</button>
-                  <button class="btn btn-ghost-dark" id="simDownload" type="button">Baixar foto marcada</button>
-                  <a class="sim-flow-link" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Abrir o Google Flow →</a>
+                  <button class="btn btn-dark" id="simGenerate" type="button" disabled>Gerar minha simulação</button>
                 </div>
-                <p class="sim-note">A geração acontece no Google Flow: copie o prompt, abra o Flow e cole junto com a foto do seu jardim.</p>
+                <div class="sim-status" id="simStatus" hidden>
+                  <div class="sim-spinner" aria-hidden="true"></div>
+                  <div class="sim-status-text">
+                    <p id="simStatusText">Gerando sua simulação...</p>
+                    <p class="sim-status-sub" id="simStatusSub"></p>
+                  </div>
+                </div>
+                <button class="btn btn-ghost-dark" id="simRecheck" type="button" hidden>Verificar novamente</button>
+                <div class="sim-result" id="simResult" hidden>
+                  <img id="simResultImg" alt="Simulação do seu jardim com a planta escolhida" />
+                  <p class="sim-result-ok">Sua simulação ficou pronta!</p>
+                  <div class="sim-prompt-actions">
+                    <a class="btn btn-dark" id="simResultWa" href="#" target="_blank" rel="noopener">Solicitar esta planta</a>
+                    <button class="btn btn-ghost-dark" id="simResultNew" type="button">Fazer outra simulação</button>
+                  </div>
+                </div>
+                <p class="sim-note" id="simSendHint">Envie a foto e marque pelo menos uma planta para gerar.</p>
               </div>
             </div>
           </div>
@@ -3002,7 +3027,6 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         "use strict";
 
         var WA_NUMBER = "5538999122604";
-        var FLOW_URL = "https://labs.google/fx/tools/flow";
 
         /* Catálogo único: o card do hero e o simulador usam as mesmas 12 espécies. */
         var PLANTS = [
@@ -3086,13 +3110,17 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         }
 
         /* ================= Simulador de jardim ================= */
-        var state = { hasPhoto: false, photoName: "", placements: [], pending: null, selectedUid: null, uidSeq: 0 };
+        var state = { hasPhoto: false, photoName: "", placements: [], pending: null, selectedUid: null, uidSeq: 0, prompt: "" };
+        /* Simulador, fluxo novo (ordem do Vítor 02/12): o pedido vai do site direto pro Beto (grupo TopTree do Bonibrain) e a simulação volta no próprio site. O cliente nunca abre o Flow. */
+        var SUPA_URL = "https://c--a6da162b-d2c3-40f2-81eb-106bb7d80423-prod.lovable.cloud";
+        var SUPA_KEY = "sb_publishable_p8I73JIReG2WWDS0JE5cIw_gDgVrDLr";
+        var sendState = { pedidoId: null, pollTimer: null, pollCount: 0, sending: false };
         /* Volta 2: foto de exemplo como pano de fundo do dropzone vazio — mesma foto do hero, sem duplicar bytes. */
         (function () { var bg = document.getElementById("simDropBg"), hero = document.querySelector(".hero-bg"); if (bg && hero && hero.src) bg.src = hero.src; })();
         var dropzone = $("simDropzone"), fileInput = $("simFile"), photoWrap = $("simPhotoWrap"),
             frame = $("simFrame"), img = $("simImg"), markersEl = $("simMarkers"), ghost = $("simGhost"),
             photoInfo = $("simPhotoInfo"), listEl = $("simList"), countEl = $("simCount"),
-            promptEl = $("simPrompt"), toastEl = $("simToast"),
+            toastEl = $("simToast"),
             picker = $("simPicker"), backdrop = $("simBackdrop"), plantListEl = $("simPlantList"),
             searchEl = $("simPickerSearch"), pointEl = $("simPickerPoint"),
             preselectEl = $("simPreselect"), preselectText = $("simPreselectText");
@@ -3104,15 +3132,9 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           if (toastTimer) clearTimeout(toastTimer);
           toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3500);
         }
+        /* O prompt agora é interno: vai dentro do pedido pro Beto, nunca aparece pro cliente. */
         function renderPrompt() {
-          if (!state.hasPhoto) {
-            promptEl.value = "Envie a foto do seu jardim para começar. Depois toque na foto onde vai cada planta e escolha a espécie no catálogo — o prompt para o Google Flow aparece aqui.";
-            return;
-          }
-          if (!state.placements.length) {
-            promptEl.value = "Foto carregada. Agora toque na foto para marcar onde vai cada planta e escolha a espécie no catálogo.";
-            return;
-          }
+          if (!state.hasPhoto || !state.placements.length) { state.prompt = ""; return; }
           var lines = [];
           lines.push("Edite a foto do jardim anexada usando-a como imagem de referência. Mantenha exatamente o mesmo enquadramento, ângulo, iluminação, cores e todos os elementos já existentes na foto. Adicione apenas as plantas listadas abaixo, de forma fotorrealista, plantadas no solo com sombra natural coerente com a luz da cena e perspectiva correta (plantas mais ao fundo devem parecer proporcionalmente menores).");
           lines.push("");
@@ -3123,7 +3145,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           });
           lines.push("");
           lines.push("Não altere a casa, o gramado, caminhos ou qualquer outro elemento. Resultado: uma única imagem fotorrealista do jardim já com as plantas instaladas nos pontos indicados.");
-          promptEl.value = lines.join("\n");
+          state.prompt = lines.join("\n");
         }
         function renderCount() {
           var n = state.placements.length;
@@ -3201,7 +3223,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
             listEl.appendChild(li);
           });
         }
-        function renderAll() { renderMarkers(); renderList(); renderCount(); renderPrompt(); }
+        function renderAll() { renderMarkers(); renderList(); renderCount(); renderPrompt(); refreshGenerate(); }
         function selectPlacement(uid, scroll) {
           state.selectedUid = uid;
           renderMarkers(); renderList();
@@ -3294,6 +3316,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           img.src = src;
           state.hasPhoto = true; state.photoName = name;
           state.placements = []; state.selectedUid = null;
+          resetSend();
           photoInfo.textContent = name + " · " + w + " × " + h + " px";
           dropzone.hidden = true; photoWrap.hidden = false;
           renderAll();
@@ -3329,38 +3352,169 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         $("simClear").addEventListener("click", function () {
           state.placements = []; state.selectedUid = null; renderAll();
         });
-        $("simCopy").addEventListener("click", function () {
-          if (!state.placements.length) { toast("Adicione pelo menos uma planta primeiro."); return; }
-          var text = promptEl.value;
-          function done() { toast("Prompt copiado — cole no Google Flow."); var btn = $("simCopy"), label = btn.textContent; btn.textContent = "Prompt copiado!"; window.setTimeout(function () { btn.textContent = label; }, 2000); }
-          function fallbackCopy(t) {
-            promptEl.focus(); promptEl.select();
-            try { document.execCommand("copy"); } catch (err) { /* sem suporte */ }
+        /* ================= Envio do pedido pro Beto + retorno no site ================= */
+        function uuid() {
+          if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+          return "pedido-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e9).toString(36);
+        }
+        function refreshGenerate() {
+          var btn = $("simGenerate");
+          if (!btn) return;
+          var ok = state.hasPhoto && state.placements.length > 0 && !sendState.sending && !sendState.pedidoId;
+          btn.disabled = !ok;
+          var hint = $("simSendHint");
+          if (!hint) return;
+          if (sendState.pedidoId) { hint.textContent = ""; }
+          else if (!state.hasPhoto) { hint.textContent = "Envie a foto e marque pelo menos uma planta para gerar."; }
+          else if (!state.placements.length) { hint.textContent = "Toque na foto para marcar onde vai cada planta."; }
+          else { hint.textContent = "Tudo pronto — toque em Gerar minha simulação."; }
+        }
+        function setStatus(show, text, sub, isError) {
+          var box = $("simStatus");
+          box.hidden = !show;
+          if (show) {
+            $("simStatusText").textContent = text;
+            $("simStatusSub").textContent = sub || "";
+            if (isError) box.classList.add("sim-status-error"); else box.classList.remove("sim-status-error");
           }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-          } else { fallbackCopy(text); done(); }
-        });
-        $("simDownload").addEventListener("click", function () {
-          if (!state.hasPhoto || !state.placements.length) { toast("Adicione pelo menos uma planta primeiro."); return; }
-          var canvas = document.createElement("canvas");
-          canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
-          var ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0);
-          var r = Math.max(16, canvas.width * 0.022);
-          ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          state.placements.forEach(function (p, i) {
-            var cx = p.x / 100 * canvas.width, cy = p.y / 100 * canvas.height;
-            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.fillStyle = "#143d24"; ctx.fill();
-            ctx.lineWidth = Math.max(2, r * 0.12); ctx.strokeStyle = "#ffffff"; ctx.stroke();
-            ctx.fillStyle = "#ffffff"; ctx.font = "700 " + Math.round(r) + "px Archivo, sans-serif";
-            ctx.fillText(String(i + 1), cx, cy + 1);
+        }
+        function stopPolling() {
+          if (sendState.pollTimer) { clearInterval(sendState.pollTimer); sendState.pollTimer = null; }
+        }
+        function resetSend() {
+          stopPolling();
+          sendState.pedidoId = null; sendState.pollCount = 0; sendState.sending = false;
+          setStatus(false); $("simRecheck").hidden = true; $("simResult").hidden = true;
+        }
+        /* Foto marcada: desenho igual ao antigo "Baixar foto marcada", reduzida p/ no máx. 1600 px e em JPEG, para subir rápido. */
+        function markedPhotoBlob() {
+          return new Promise(function (resolve, reject) {
+            var maxSide = 1600;
+            var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            var ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            var r = Math.max(16, canvas.width * 0.022);
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            state.placements.forEach(function (p, i) {
+              var cx = p.x / 100 * canvas.width, cy = p.y / 100 * canvas.height;
+              ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+              ctx.fillStyle = "#143d24"; ctx.fill();
+              ctx.lineWidth = Math.max(2, r * 0.12); ctx.strokeStyle = "#ffffff"; ctx.stroke();
+              ctx.fillStyle = "#ffffff"; ctx.font = "700 " + Math.round(r) + "px Archivo, sans-serif";
+              ctx.fillText(String(i + 1), cx, cy + 1);
+            });
+            canvas.toBlob(function (b) { if (b) resolve(b); else reject(new Error("canvas vazio")); }, "image/jpeg", 0.85);
           });
-          var a = document.createElement("a");
-          a.href = canvas.toDataURL("image/png");
-          a.download = "jardim-marcado.png";
-          a.click();
+        }
+        function uploadMarkedPhoto(blob, pedidoId) {
+          var path = "simulacoes/" + pedidoId + ".jpg";
+          return fetch(SUPA_URL + "/storage/v1/object/chat-files/" + path, {
+            method: "POST",
+            headers: { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY, "Content-Type": "image/jpeg" },
+            body: blob
+          }).then(function (res) {
+            if (!res.ok) throw new Error("upload " + res.status);
+            return SUPA_URL + "/storage/v1/object/public/chat-files/" + path;
+          });
+        }
+        function sendPedido(pedidoId, photoUrl) {
+          var plantas = state.placements.map(function (p, i) {
+            var pl = plantById(p.plantId);
+            return { n: i + 1, especie: pl.name, nome_cientifico: pl.sci, x: +p.x.toFixed(1), y: +p.y.toFixed(1), porte: SIZE_LABEL[p.size] };
+          });
+          var payload = { pedido_id: pedidoId, foto_marcada: photoUrl, plantas: plantas, prompt: state.prompt };
+          var content = "NOVA SIMULAÇÃO DE JARDIM — pedido " + pedidoId + "\n" +
+            "Foto marcada: " + photoUrl + "\n" +
+            "```json\n" + JSON.stringify(payload, null, 2) + "\n```\n" +
+            "Responda neste grupo com a imagem pronta citando o pedido " + pedidoId + ".";
+          return fetch(SUPA_URL + "/rest/v1/messages", {
+            method: "POST",
+            headers: { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY, "Content-Type": "application/json", "Prefer": "return=representation" },
+            body: JSON.stringify({ name: "Simulador TopTree", content: content, group_id: 2 })
+          }).then(function (res) { if (!res.ok) throw new Error("envio " + res.status); return res.json(); });
+        }
+        function parseResult(content, pedidoId) {
+          if (!content || content.indexOf(pedidoId) === -1) return null;
+          if (content.indexOf("SIMULAÇÃO PRONTA") === -1) return null;
+          var m = content.match(/```json\s*([\s\S]*?)```/);
+          if (!m) return null;
+          try {
+            var j = JSON.parse(m[1]);
+            if (j.pedido_id === pedidoId && j.imagem) return j.imagem;
+          } catch (e) { return null; }
+          return null;
+        }
+        function pollResult() {
+          return fetch(SUPA_URL + "/rest/v1/messages?group_id=eq.2&order=created_at.desc&limit=20&select=id,name,content,created_at", {
+            headers: { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY }
+          }).then(function (res) { if (!res.ok) throw new Error("consulta " + res.status); return res.json(); })
+          .then(function (rows) {
+            for (var i = 0; i < rows.length; i++) {
+              var imgUrl = parseResult(rows[i].content, sendState.pedidoId);
+              if (imgUrl) return imgUrl;
+            }
+            return null;
+          });
+        }
+        function showResult(imgUrl) {
+          var first = state.placements[0] ? plantById(state.placements[0].plantId) : PLANTS[0];
+          $("simResultImg").src = imgUrl;
+          $("simResultWa").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(first.wa);
+          setStatus(false); $("simRecheck").hidden = true;
+          $("simResult").hidden = false;
+          $("simSendHint").textContent = "Gostou? Toque em Solicitar para falar com a gente no WhatsApp.";
+          refreshGenerate();
+        }
+        function startPolling() {
+          stopPolling();
+          sendState.pollTimer = setInterval(function () {
+            sendState.pollCount++;
+            pollResult().then(function (imgUrl) {
+              if (imgUrl) { stopPolling(); showResult(imgUrl); }
+              else if (sendState.pollCount >= 60) {
+                stopPolling();
+                setStatus(true, "Ainda estamos gerando a sua simulação.", "Toque em Verificar novamente para ver se já ficou pronta.", false);
+                $("simRecheck").hidden = false;
+              }
+            }).catch(function () { /* mantém tentando até o limite de 10 min */ });
+          }, 10000);
+        }
+        $("simGenerate").addEventListener("click", function () {
+          if (sendState.sending || sendState.pedidoId) return;
+          if (!state.hasPhoto || !state.placements.length) { toast("Envie a foto e marque pelo menos uma planta primeiro."); return; }
+          sendState.sending = true; refreshGenerate();
+          var pedidoId = uuid();
+          setStatus(true, "Enviando sua foto...", "Só um instante.");
+          markedPhotoBlob()
+            .then(function (blob) {
+              setStatus(true, "Gerando sua simulação...", "Em 1 a 3 minutinhos ela aparece aqui mesmo. Pode ficar nesta página.");
+              return uploadMarkedPhoto(blob, pedidoId);
+            })
+            .then(function (url) { return sendPedido(pedidoId, url); })
+            .then(function () {
+              sendState.sending = false; sendState.pedidoId = pedidoId; sendState.pollCount = 0;
+              refreshGenerate();
+              startPolling();
+            })
+            .catch(function () {
+              sendState.sending = false; refreshGenerate();
+              setStatus(true, "Não consegui enviar agora.", "Verifique sua conexão e toque em Gerar minha simulação de novo.", true);
+            });
+        });
+        $("simRecheck").addEventListener("click", function () {
+          if (!sendState.pedidoId) return;
+          $("simRecheck").hidden = true;
+          sendState.pollCount = 0;
+          setStatus(true, "Gerando sua simulação...", "Em 1 a 3 minutinhos ela aparece aqui mesmo. Pode ficar nesta página.");
+          startPolling();
+        });
+        $("simResultNew").addEventListener("click", function () {
+          resetSend();
+          state.placements = []; state.selectedUid = null;
+          renderAll();
         });
 
         renderAll();
