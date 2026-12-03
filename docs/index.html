@@ -140,6 +140,10 @@
       .hero p.lead { font-size: clamp(1.02rem, 2vw, 1.2rem); color: #e6e3d3; max-width: 34rem; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
       .hero-actions .btn { font-size: 1.15rem; }
+      .hero-wa-note { margin-top: 0.7rem; font-size: 0.98rem; color: #e6e3d3; }
+      .hero-link { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; align-self: center; padding: 0.6rem 0.2rem; }
+      .faq-wa { margin-top: 0.8rem; font-size: 0.95rem; padding: 0.7rem 1.15rem; }
+      .sim-wa { margin-top: 1.1rem; }
       .hero-facts {
         position: relative; z-index: 2;
         border-top: 1px solid rgba(255,255,255,0.22);
@@ -582,7 +586,7 @@
       .footer-in { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
       footer a { color: #e6e3d3; }
       .wa-float {
-        position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60;
+        position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 95;
         width: 3.9rem; height: 3.9rem; border-radius: 50%;
         background: var(--wa); color: #fff; display: grid; place-items: center;
         box-shadow: 0 14px 30px rgba(15, 32, 19, 0.35); text-decoration: none;
@@ -864,6 +868,14 @@
         flex: none; text-align: center; font-size: 0.72rem; line-height: 1.45; color: #9aa48d;
         padding: 0.35rem 1.4rem 0.85rem; margin: 0;
       }
+      .beto-wa-btn {
+        flex: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        margin: 0.7rem 0.9rem 0; padding: 0.75rem 1rem; border-radius: 999px;
+        background: var(--wa); color: #fff; font-weight: 700; font-size: 0.95rem;
+        text-decoration: none; text-align: center;
+      }
+      .beto-wa-btn:hover { background: var(--wa-dark); }
+      .beto-wa-btn-inline { margin: 0.5rem 0 0.25rem; }
     </style>
   <!-- Meta Pixel Code -->
 <script>
@@ -906,10 +918,11 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
             <div class="hero-actions">
               <a class="btn btn-wa" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o." target="_blank" rel="noopener">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-                Chamar no WhatsApp
+                Chamar no WhatsApp e mandar a foto do meu jardim
               </a>
-              <a class="btn btn-ghost" href="#especies">Ver as espécies</a>
+              <a class="hero-link" href="#especies">Ver as espécies</a>
             </div>
+            <p class="hero-wa-note">Envie a foto do espaço e receba a indicação do exemplar ideal — sem compromisso.</p>
           </div>
 <div class="hero-facts" aria-label="Destaques">
             <div><strong>100 anos</strong><span>é a idade de uma oliveira centenária</span></div>
@@ -1039,6 +1052,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
             <span class="kicker">Simulador de jardim</span>
             <h2>Veja a sua árvore no seu jardim antes de pedir</h2>
             <p>Envie a foto do seu jardim, toque onde quer cada planta e escolha no catálogo. A gente monta o prompt com as coordenadas para gerar a simulação no Google Flow.</p>
+            <a class="btn btn-wa sim-wa" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o." target="_blank" rel="noopener">Prefiro mandar a foto direto no WhatsApp</a>
           </div>
           <ol class="sim-steps reveal">
             <li><b>1</b><span>Envie a foto do seu jardim</span></li>
@@ -1463,7 +1477,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
             </details>
             <details>
               <summary>E se a árvore não pegar depois do plantio?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-              <p class="answer">A garantia é formalizada em contrato, com acompanhamento técnico após a entrega. Quem planta é quem responde pela árvore.</p>
+              <p class="answer">A garantia é formalizada em contrato, com acompanhamento técnico após a entrega. Quem planta é quem responde pela árvore.<br><a class="btn btn-wa faq-wa" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o." target="_blank" rel="noopener">Receber minha proposta no WhatsApp</a></p>
             </details>
             <details>
               <summary>Procuro uma espécie que não está no catálogo. Vocês conseguem?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
@@ -1475,11 +1489,11 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
             </details>
             <details>
               <summary>Quanto custa uma árvore adulta?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-              <p class="answer">Depende da espécie, do porte e da distância — cada projeto é orçado individualmente. Mande a foto do seu espaço no WhatsApp e receba a proposta completa.</p>
+              <p class="answer">Depende da espécie, do porte e da distância — cada projeto é orçado individualmente. Mande a foto do seu espaço no WhatsApp e receba a proposta completa.<br><a class="btn btn-wa faq-wa" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o." target="_blank" rel="noopener">Receber minha proposta no WhatsApp</a></p>
             </details>
             <details>
               <summary>Como começo?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
-              <p class="answer">Pelo WhatsApp: foto do espaço + a espécie dos seus sonhos. O resto é com a gente.</p>
+              <p class="answer">Pelo WhatsApp: foto do espaço + a espécie dos seus sonhos. O resto é com a gente.<br><a class="btn btn-wa faq-wa" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o." target="_blank" rel="noopener">Receber minha proposta no WhatsApp</a></p>
             </details>
           </div>
         </div>
@@ -1493,7 +1507,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           <p>Mande a foto do seu espaço no WhatsApp. Busca, transporte, plantio e montagem são com a gente.</p>
           <a class="btn btn-wa" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o." target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-            Chamar no WhatsApp e mandar a foto
+            Chamar no WhatsApp e mandar a foto do meu jardim
           </a>
         </div>
       </section>
@@ -1537,6 +1551,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         </button>
         <input id="betoFile" type="file" accept="image/*" hidden />
       </form>
+      <a class="beto-wa-btn" href="https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o." target="_blank" rel="noopener">Ir para o WhatsApp e mandar a foto</a>
       <p class="beto-chat-note">O Beto é uma IA e pode errar. Para orçamento e fechamento, confira no WhatsApp.</p>
     </div>
 
@@ -2880,6 +2895,15 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           messages.scrollTop = messages.scrollHeight;
           return div;
         }
+        function addWaBtn() {
+          var a = document.createElement("a");
+          a.className = "beto-wa-btn beto-wa-btn-inline";
+          a.href = "https://wa.me/5538999122604?text=Ol%C3%A1!%20Quero%20uma%20%C3%A1rvore%20adulta%20no%20meu%20jardim.%20Vou%20mandar%20a%20foto%20do%20meu%20espa%C3%A7o.";
+          a.target = "_blank"; a.rel = "noopener";
+          a.textContent = "Ir para o WhatsApp e mandar a foto";
+          messages.appendChild(a);
+          messages.scrollTop = messages.scrollHeight;
+        }
         function answer(raw) {
           var t = (raw || "").toLowerCase();
           function has() { for (var i = 0; i < arguments.length; i++) if (t.indexOf(arguments[i]) !== -1) return true; return false; }
@@ -2927,6 +2951,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           window.setTimeout(function () {
             var reply = answer(text);
             addMsg(reply, "bot");
+            if (reply.indexOf("te passe pro WhatsApp") !== -1 || reply.indexOf("Nosso WhatsApp é") !== -1) { addWaBtn(); }
             speak(reply.length > 220 ? reply.slice(0, 220) + "…" : reply);
           }, 450);
         }
