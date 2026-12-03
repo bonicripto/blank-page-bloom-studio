@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TopTree — Leads</title>
+<style>
+  :root { --green-950: #0f2013; --green-800: #1e3a24; --gold: #b98d4f; --gold-soft: #d9b77c; --wa: #1faa55; --wa-dark: #178a44; --bg: #f7f5ef; --ink: #1d2a1e; --ink-soft: #47543f; --line: #d9d2bf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--green-950); color: #f2ead8; padding: 1.1rem 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 1.25rem; margin: 0; }
+  header h1 span { color: var(--gold-soft); }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 1.2rem; }
+  .tools { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tools input[type="search"] { flex: 1; min-width: 12rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 0.7rem; font-size: 1rem; background: #fff; }
+  .tools button { padding: 0.7rem 1.1rem; border: 0; border-radius: 999px; background: var(--green-800); color: #fff; font-weight: 700; cursor: pointer; }
+  .meta { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 1rem; }
+  .lead { background: #fffdf8; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 0.8rem; padding: 0.9rem 1rem; margin-bottom: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: center; }
+  .lead b { font-size: 1.05rem; }
+  .lead .fld { color: var(--ink-soft); }
+  .lead .wa { margin-left: auto; background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; padding: 0.55rem 1rem; border-radius: 999px; white-space: nowrap; }
+  .lead .wa:hover { background: var(--wa-dark); }
+  .empty, .err { color: var(--ink-soft); padding: 1rem 0; }
+  footer { max-width: 62rem; margin: 0 auto; padding: 0 1.2rem 2rem; color: #8a8270; font-size: 0.85rem; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header><h1>TopTree <span>&mdash; Leads</span></h1><span id="count"></span></header>
+<div class="wrap">
+  <div class="tools">
+    <input type="search" id="q" placeholder="Buscar por nome, telefone ou cidade..." aria-label="Buscar lead" />
+    <button id="refresh" type="button">Atualizar</button>
+  </div>
+  <p class="meta" id="meta">Carregando leads...</p>
+  <div id="list"></div>
+</div>
+<footer>Os leads chegam como mensagens do Baldo no grupo TopTree (o site envia com o remetente validado pelo RLS). Sem controle de acesso por senha nesta vers&atilde;o &mdash; guarde esta URL e n&atilde;o a divulgue.</footer>
+<script>
+(function () {
+  var SUPA_URL = "https://c--a6da162b-d2c3-40f2-81eb-106bb7d80423-prod.lovable.cloud";
+  var SUPA_KEY = "sb_publishable_p8I73JIReG2WWDS0JE5cIw_gDgVrDLr";
+  var listEl = document.getElementById("list");
+  var metaEl = document.getElementById("meta");
+  var countEl = document.getElementById("count");
+  var qEl = document.getElementById("q");
+  var leads = [];
+  function digits(v) { return (v || "").replace(/\D/g, ""); }
+  function waLink(fone) {
+    var d = digits(fone);
+    if (d.length === 10 || d.length === 11) d = "55" + d;
+    return "https://wa.me/" + d;
+  }
+  function parseLead(m) {
+    if (!m.content || m.content.indexOf("NOVO LEAD") !== 0) return null;
+    function field(name) {
+      var mm = m.content.match(new RegExp("^" + name + ":\\s*(.+)$", "m"));
+      return mm ? mm[1].trim() : "";
+    }
+    return { id: m.id, nome: field("Nome"), fone: field("Telefone"), cidade: field("Cidade"), data: field("Data"), created_at: m.created_at };
+  }
+  function fmtDate(l) {
+    var d = l.data ? new Date(l.data) : new Date(l.created_at);
+    if (isNaN(d.getTime())) return l.created_at || "";
+    return d.toLocaleString("pt-BR", { timeZone: "America/Bahia", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  function esc(v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function render() {
+    var q = (qEl.value || "").toLowerCase();
+    var rows = leads.filter(function (l) {
+      if (!q) return true;
+      return (l.nome + " " + l.fone + " " + l.cidade).toLowerCase().indexOf(q) !== -1;
+    });
+    countEl.textContent = leads.length + (leads.length === 1 ? " lead" : " leads");
+    if (!rows.length) { listEl.innerHTML = '<p class="empty">Nenhum lead encontrado.</p>'; return; }
+    listEl.innerHTML = rows.map(function (l) {
+      return '<div class="lead"><div><b>' + esc(l.nome) + '</b><br><span class="fld">' + esc(l.fone) + ' &middot; ' + esc(l.cidade) + '</span><br><span class="fld">' + esc(fmtDate(l)) + '</span></div>' +
+        '<a class="wa" href="' + waLink(l.fone) + '" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>';
+    }).join("");
+  }
+  function load() {
+    metaEl.textContent = "Carregando leads...";
+    return fetch(SUPA_URL + "/rest/v1/messages?group_id=eq.2&order=created_at.desc&limit=200&select=id,content,created_at", {
+      headers: { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY }
+    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rows) {
+      leads = rows.map(parseLead).filter(Boolean);
+      render();
+      metaEl.textContent = "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Bahia", hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " — atualização automática a cada 60 s.";
+    }).catch(function (e) {
+      metaEl.textContent = "Não consegui carregar os leads (" + e.message + "). Verifique a conexão e toque em Atualizar.";
+    });
+  }
+  document.getElementById("refresh").addEventListener("click", load);
+  qEl.addEventListener("input", render);
+  load();
+  window.setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
