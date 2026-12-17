@@ -929,7 +929,9 @@
       .lead-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(7, 39, 26, 0.62); }
       .lead-pop[hidden] { display: none; }
       .lead-card { width: 100%; max-width: 26rem; background: var(--green-950); color: #f2ead8; border: 1px solid rgba(185, 141, 79, 0.55); border-radius: 1.1rem; padding: 1.6rem 1.5rem 1.4rem; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); position: relative; }
-      .lead-card h2 { margin: 0 1.6rem 0.4rem 0; font-size: 1.35rem; line-height: 1.25; color: var(--gold-soft); }
+      .lead-close { position: absolute; top: 0.55rem; right: 0.55rem; width: 2.4rem; height: 2.4rem; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: #f2ead8; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+      .lead-close:hover, .lead-close:focus-visible { background: rgba(255, 255, 255, 0.12); outline: none; }
+      .lead-card h2 { margin: 0 2.2rem 0.4rem 0; font-size: 1.35rem; line-height: 1.25; color: var(--gold-soft); }
       .lead-card .lead-sub { margin: 0; font-size: 0.97rem; line-height: 1.5; color: #e6e3d3; }
       .lead-card label { display: block; font-size: 0.85rem; font-weight: 700; margin: 0.9rem 0 0.3rem; color: #e6e3d3; }
       .lead-card input { width: 100%; padding: 0.75rem 0.9rem; border-radius: 0.7rem; border: 1px solid rgba(255, 255, 255, 0.25); background: #fff; color: #14261a; font-size: 1rem; box-sizing: border-box; }
@@ -1630,6 +1632,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
 
     <div class="lead-pop" id="leadPop" hidden role="dialog" aria-modal="true" aria-labelledby="leadPopTitle">
       <div class="lead-card">
+        <button class="lead-close" id="leadClose" type="button" aria-label="Fechar">&times;</button>
         <h2 id="leadPopTitle">Quer a indicação do exemplar ideal?</h2>
         <p class="lead-sub">Deixa seu contato que a equipe TopTree te chama no WhatsApp com a indicação — sem compromisso.</p>
         <form id="leadForm" novalidate>
@@ -1646,10 +1649,11 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
       </div>
     </div>
     <script>
-      // ----- Pop-up de lead (03/12; obrigatório desde 04/12) -----
-      // 1x por visitante: mostra na entrada (900 ms depois do load) e NÃO
-      // tem saída sem preencher — sem "Preencher depois", sem × e sem
-      // fechar clicando fora (ordem do Boni, 04/12: obrigar nome + WhatsApp).
+      // ----- Pop-up de lead (03/12; fechável desde 16/12) -----
+      // Mostra na entrada (900 ms depois do load), com × no canto
+      // superior direito para fechar sem preencher (ordem do Boni,
+      // 16/12 — substitui a obrigatoriedade de 04/12). Fechar vale
+      // para a sessão; enviar vale para sempre (DONE_KEY).
       // Depois de enviar, nunca mais (localStorage toptree_lead_done); sem
       // conexão, o contato fica na outbox e vale como enviado.
       // O lead vai pro grupo TopTree (Bonibrain) como mensagem do "Baldo"
@@ -1665,10 +1669,22 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         var form = document.getElementById("leadForm");
         var err = document.getElementById("leadErr");
         var ok = document.getElementById("leadOk");
+        var closeBtn = document.getElementById("leadClose");
+        var DISMISS_KEY = "toptree_lead_dismissed";
         if (!pop || !form) return;
         var shown = false;
         function show() { if (shown) return; shown = true; pop.hidden = false; }
         function hide() { pop.hidden = true; }
+        if (closeBtn) closeBtn.addEventListener("click", function () {
+          try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch (e) {}
+          hide();
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !pop.hidden) {
+            try { sessionStorage.setItem(DISMISS_KEY, "1"); } catch (e) {}
+            hide();
+          }
+        });
         function digits(v) { return (v || "").replace(/\D/g, ""); }
         function sendLead(nome, fone, cidade) {
           var content = "NOVO LEAD — TopTree\nNome: " + nome + "\nTelefone: " + fone + "\nCidade: " + cidade + "\nData: " + new Date().toISOString();
@@ -1707,8 +1723,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
             window.setTimeout(hide, 2600);
           }).catch(function () {
             // Sem conexão: o contato fica na outbox e vai sozinho na próxima
-            // visita — pro visitante, vale como enviado (o pop-up não tem
-            // saída sem preencher, então ele não pode ficar preso aqui).
+            // visita — pro visitante, vale como enviado.
             try {
               var box = JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]");
               box.push({ nome: nome, fone: fone, cidade: cidade });
@@ -1722,6 +1737,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         });
         flushOutbox();
         try { if (localStorage.getItem(DONE_KEY) === "1") return; } catch (e) {}
+        try { if (sessionStorage.getItem(DISMISS_KEY) === "1") return; } catch (e) {}
         window.setTimeout(show, 900);
       })();
     </script>

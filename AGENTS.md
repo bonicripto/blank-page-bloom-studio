@@ -33,8 +33,9 @@
 
 - Keep the site static: edit `docs/index.html` / `docs/admin.html`
   directly (plus `src/` when the Vite source is in use).
-- The lead pop-up is MANDATORY (owner order, 2026-12-04): no
-  "Preencher depois", no close button, no dismiss by clicking
-  outside — name + WhatsApp required before the visitor continues.
+- The lead pop-up is CLOSEABLE (owner order, 2026-12-16,
+  superseding the mandatory gate of 2026-12-04): an × in the
+  top-right corner closes it without filling name + WhatsApp.
+  Closing holds for the session; submitting holds forever.
 - Never put a price on the site; the WhatsApp number is the
   conversion path.
