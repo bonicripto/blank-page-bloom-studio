@@ -1843,7 +1843,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         var input = document.getElementById("betoInput");
         if (!walker || !stage || !chat) return;
         // marcador da versão do mascote presente neste build (conferência no DOM servido)
-        walker.setAttribute("data-beto-build", "v44-1x1-sem-zoom-out");
+        walker.setAttribute("data-beto-build", "v45-voz-humana");
         // o balão mora no BODY, em camada própria acima do conteúdo do
         // hero — a guarda o posiciona por medição a cada quadro, colado
         // no Beto, sem que título, botões ou estatísticas o cubram
@@ -1975,15 +1975,76 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           showBubble(phrases[phraseIdx]);
         }, 11000);
 
-        /* ----- Voz (só depois de interação do visitante) ----- */
-        function speak(text) {
+        /* ----- Voz humana do Beto (só depois de interação do visitante) -----
+           As respostas do chat são falas pré-gravadas com voz neural humana
+           (docs/voz/beto-*.mp3), casadas pelo começo do texto da resposta.
+           Nada de voz robótica do navegador: o speechSynthesis só entra
+           como último recurso, escolhendo a voz mais natural do aparelho. */
+        var VOZ_BETO = [
+          ["Funciona assim:", "voz/beto-funciona-assim.mp3"],
+          ["Nosso catálogo de árvores adultas", "voz/beto-especies.mp3"],
+          ["Pra indicar a planta certa", "voz/beto-combina.mp3"],
+          ["A oliveira é a árvore com a história", "voz/beto-historia-oliveira.mp3"],
+          ["É exatamente essa a graça", "voz/beto-historia.mp3"],
+          ["Esse é o momento perfeito", "voz/beto-casa-pronta.mp3"],
+          ["Perfeito — é só tocar no clipe", "voz/beto-foto.mp3"],
+          ["A oliveira é a nossa protagonista", "voz/beto-oliveira.mp3"],
+          ["A palmeira canariense", "voz/beto-canariense.mp3"],
+          ["A jabuticabeira adulta", "voz/beto-jabuticabeira.mp3"],
+          ["Preço eu não fecho por aqui", "voz/beto-preco.mp3"],
+          ["A gente entrega em todo o Brasil", "voz/beto-entrega.mp3"],
+          ["Tem garantia, sim", "voz/beto-garantia.mp3"],
+          ["Se a espécie que você procura", "voz/beto-encomenda.mp3"],
+          ["A regra geral é 50%", "voz/beto-pagamento.mp3"],
+          ["O prazo depende da espécie", "voz/beto-prazo.mp3"],
+          ["Oi! Eu sou o Beto", "voz/beto-oi.mp3"],
+          ["Claro! Nosso WhatsApp é", "voz/beto-contato.mp3"],
+          ["Boa pergunta!", "voz/beto-padrao.mp3"],
+          ["Recebi sua foto!", "voz/beto-foto-recebida.mp3"]
+        ];
+        var vozAudio = null;
+        function stopVoice() {
+          if (vozAudio) { try { vozAudio.pause(); vozAudio.currentTime = 0; } catch (e) {} vozAudio = null; }
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        }
+        function speakFallback(text) {
           if (muted || !("speechSynthesis" in window)) return;
           try {
-            window.speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(text);
-            u.lang = "pt-BR"; u.rate = 1.02;
+            var fala = text.length > 240 ? text.slice(0, text.lastIndexOf(".", 240) + 1) : text;
+            var u = new SpeechSynthesisUtterance(fala);
+            u.lang = "pt-BR"; u.rate = 0.98; u.pitch = 1.02;
+            var vozes = window.speechSynthesis.getVoices() || [];
+            var melhor = null, melhorNota = -1;
+            for (var i = 0; i < vozes.length; i++) {
+              var v = vozes[i];
+              if (!/^pt/i.test(v.lang || "")) continue;
+              var nome = (v.name || "").toLowerCase(), nota = 0;
+              if (/natural|neural|online/.test(nome)) nota += 40;
+              if (/google/.test(nome)) nota += 30;
+              if (/microsoft|francisca|antonio|luciana|felipe/.test(nome)) nota += 25;
+              if (/pt[-_]br/i.test(v.lang)) nota += 10;
+              if (v.localService === false) nota += 5;
+              if (nota > melhorNota) { melhorNota = nota; melhor = v; }
+            }
+            if (melhor) u.voice = melhor;
             window.speechSynthesis.speak(u);
           } catch (e) { /* sem voz, sem problema */ }
+        }
+        function speak(text) {
+          if (muted || !text) return;
+          stopVoice();
+          for (var i = 0; i < VOZ_BETO.length; i++) {
+            if (text.indexOf(VOZ_BETO[i][0]) === 0) {
+              try {
+                vozAudio = new Audio(VOZ_BETO[i][1]);
+                vozAudio.preload = "auto";
+                var p = vozAudio.play();
+                if (p && p.catch) p.catch(function () { speakFallback(text); });
+              } catch (e) { speakFallback(text); }
+              return;
+            }
+          }
+          speakFallback(text);
         }
 
         /* ----- Botão mutar ----- */
@@ -1996,7 +2057,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
           document.getElementById("betoSoundOff").style.display = muted ? "" : "none";
           if (muted) {
             bubble.classList.remove("show");
-            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            stopVoice();
           } else {
             showBubble("Voltei! Pode perguntar que eu respondo.");
           }
@@ -3335,7 +3396,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
             var reply = answer(text);
             addMsg(reply, "bot");
             if (reply.indexOf("te passe pro WhatsApp") !== -1 || reply.indexOf("Nosso WhatsApp é") !== -1) { addWaBtn(); }
-            speak(reply.length > 220 ? reply.slice(0, 220) + "…" : reply);
+            speak(reply);
           }, 450);
         }
         function openChat() {
