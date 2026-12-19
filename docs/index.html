@@ -1881,7 +1881,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         var input = document.getElementById("betoInput");
         if (!walker || !stage || !chat) return;
         // marcador da versão do mascote presente neste build (conferência no DOM servido)
-        walker.setAttribute("data-beto-build", "v46-beto-casa-boca");
+        walker.setAttribute("data-beto-build", "v47-beto-casa-boca-anti-trava");
         // o balão mora no BODY, em camada própria acima do conteúdo do
         // hero — a guarda o posiciona por medição a cada quadro, colado
         // no Beto, sem que título, botões ou estatísticas o cubram
@@ -2173,7 +2173,17 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
                 vozAudio.preload = "auto";
                 var audio = vozAudio;
                 var an = hookAnalyser(audio);
-                audio.addEventListener("playing", function () { if (vozAudio === audio) startTalking("mp3", an); });
+                // se o MP3 travar na rede e nunca começar, cai pra voz do
+                // aparelho (com boca) em vez de ficar mudo
+                var stallTimer = window.setTimeout(function () {
+                  if (vozAudio === audio && audio.currentTime === 0 && audio.readyState < 2) {
+                    stopVoice(); speakFallback(text);
+                  }
+                }, 5000);
+                audio.addEventListener("playing", function () {
+                  window.clearTimeout(stallTimer);
+                  if (vozAudio === audio) startTalking("mp3", an);
+                });
                 ["pause", "ended", "error"].forEach(function (ev) {
                   audio.addEventListener(ev, function () { if (vozAudio === audio) stopTalking(); });
                 });
