@@ -1881,7 +1881,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
         var input = document.getElementById("betoInput");
         if (!walker || !stage || !chat) return;
         // marcador da versão do mascote presente neste build (conferência no DOM servido)
-        walker.setAttribute("data-beto-build", "v47-beto-casa-boca-anti-trava");
+        walker.setAttribute("data-beto-build", "v48-beto-casa-boca");
         // o balão mora no BODY, em camada própria acima do conteúdo do
         // hero — a guarda o posiciona por medição a cada quadro, colado
         // no Beto, sem que título, botões ou estatísticas o cubram
@@ -2188,7 +2188,7 @@ document.addEventListener('click', function(e){ var a = e.target.closest('a[href
                   audio.addEventListener(ev, function () { if (vozAudio === audio) stopTalking(); });
                 });
                 var p = audio.play();
-                if (p && p.catch) p.catch(function () { stopTalking(); speakFallback(text); });
+                if (p && p.catch) p.catch(function () { if (vozAudio === audio) { stopTalking(); speakFallback(text); } });
               } catch (e) { stopTalking(); speakFallback(text); }
               return;
             }
